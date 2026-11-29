@@ -43,7 +43,7 @@ export default function HomePage() {
 
         <NavCard
           title="Shop"
-          description="Pre-order proclamation prints in Baybayin, Deseret, and more."
+          description="Order prints in Baybayin, Deseret, and more."
           icon={<AiOutlineShopping />}
           onClick={() => navigate("/shop")}
         />
