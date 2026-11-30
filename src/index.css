@@ -2846,9 +2846,29 @@ dialog.dialog-overlay {
   width: 90%;
 }
 
+.dialog-box.preview-dialog {
+  width: min(96vw, 1280px);
+  max-width: calc(100vw - 2.5rem);
+  max-height: calc(100vh - 2.5rem);
+}
+
+.preview-dialog .dialog-content {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.preview-dialog iframe {
+  width: 100%;
+  height: min(78vh, 920px);
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+}
+
 .dialog-preview-image {
   max-width: 100%;
-  max-height: min(70vh, 720px);
+  max-height: min(78vh, 920px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -2883,6 +2903,20 @@ dialog.dialog-overlay {
     width: min(100%, 420px);
     margin: auto;
     padding: 15px;
+  }
+
+  .dialog-box.preview-dialog {
+    width: calc(100vw - 2rem);
+    max-width: calc(100vw - 2rem);
+  }
+
+  .preview-dialog iframe,
+  .preview-dialog .dialog-preview-image {
+    max-height: min(70vh, 640px);
+  }
+
+  .preview-dialog iframe {
+    height: min(70vh, 640px);
   }
 
   .transliterator-panel-dialog {

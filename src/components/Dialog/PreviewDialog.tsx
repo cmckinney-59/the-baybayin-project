@@ -15,7 +15,7 @@ export default function PreviewDialog({
 
   return (
     <dialog className="dialog-overlay" open>
-      <div className="dialog-box">
+      <div className="dialog-box preview-dialog">
         <div className="dialog-header">
           <div className="dialog-header-top-row">
             <h3>Preview</h3>
