@@ -4,11 +4,10 @@ import { ALL_PROJECTS, getProjectProgress } from "../../data/projectsData";
 import PreviewDialog from "../../components/Dialog/PreviewDialog";
 import ProjectStatusCell from "./ProjectStatusCell";
 
-type Filter = "all" | "progress" | "Baybayin" | "Aurebesh" | "Deseret";
+type Filter = "all" | "Baybayin" | "Aurebesh" | "Deseret";
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "progress", label: "In progress" },
   { id: "Baybayin", label: "Baybayin" },
   { id: "Aurebesh", label: "Aurebesh" },
   { id: "Deseret", label: "Deseret" },
@@ -16,6 +15,53 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 function pdfPreviewSrc(fileUrl: string): string {
   return `${fileUrl}#page=1&view=Fit&toolbar=0&navpanes=0&scrollbar=0`;
+}
+
+function BrowseItem({ project }: { project: ProjectEntry }) {
+  const progress = getProjectProgress(project);
+  const inProgress = project.draft != null;
+
+  return (
+    <li className="projectsBrowseItem">
+      <BrowseThumb project={project} />
+      <div className="projectsBrowseBody">
+        <p className="projectsBrowseKicker">{project.alphabet}</p>
+        <h2 className="projectsBrowseName">{project.name}</h2>
+        {project.description ? (
+          <p className="projectsBrowseDescription">{project.description}</p>
+        ) : null}
+        {inProgress ? (
+          <div className="projectsBrowseProgress">
+            <div className="projectsBrowseProgressMeta">
+              <span>{project.draft}</span>
+              <span>{progress}%</span>
+            </div>
+            <div
+              className="projectsBrowseTrack"
+              role="progressbar"
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${project.name} progress`}
+            >
+              <div
+                className="projectsBrowseFill"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="projectsBrowseActions">
+            <ProjectStatusCell
+              fileUrl={project.fileUrl}
+              fileName={project.fileName}
+              fileType={project.fileType}
+            />
+          </div>
+        )}
+      </div>
+    </li>
+  );
 }
 
 function BrowseThumb({ project }: { project: ProjectEntry }) {
@@ -67,17 +113,51 @@ function BrowseThumb({ project }: { project: ProjectEntry }) {
 
 export default function ProjectBrowse() {
   const [filter, setFilter] = useState<Filter>("all");
+  const [inProgressOpen, setInProgressOpen] = useState(true);
 
-  const projects = useMemo(() => {
-    if (filter === "all") return ALL_PROJECTS;
-    if (filter === "progress") {
-      return ALL_PROJECTS.filter((project) => project.draft != null);
-    }
-    return ALL_PROJECTS.filter((project) => project.alphabet === filter);
+  const inProgressProjects = useMemo(
+    () => ALL_PROJECTS.filter((project) => project.draft != null),
+    [],
+  );
+
+  const catalogProjects = useMemo(() => {
+    const finished = ALL_PROJECTS.filter((project) => project.draft == null);
+    if (filter === "all") return finished;
+    return finished.filter((project) => project.alphabet === filter);
   }, [filter]);
 
   return (
     <div className="projectsBrowse">
+      <section className="projectsBrowseInProgress">
+        <button
+          type="button"
+          className="projectsBrowseSectionToggle"
+          aria-expanded={inProgressOpen}
+          onClick={() => setInProgressOpen((open) => !open)}
+        >
+          <h2 className="projectsBrowseSectionTitle">In progress</h2>
+          <span
+            className={`projectsBrowseSectionIcon${inProgressOpen ? " is-open" : ""}`}
+            aria-hidden="true"
+          >
+            ▼
+          </span>
+        </button>
+        {inProgressOpen &&
+          (inProgressProjects.length === 0 ? (
+            <p className="projectProgressEmpty">No projects in progress.</p>
+          ) : (
+            <ul className="projectsBrowseList">
+              {inProgressProjects.map((project) => (
+                <BrowseItem
+                  key={`${project.alphabet}-${project.name}`}
+                  project={project}
+                />
+              ))}
+            </ul>
+          ))}
+      </section>
+
       <div className="projectsBrowseFilters" role="tablist" aria-label="Filter projects">
         {FILTERS.map((item) => (
           <button
@@ -97,60 +177,16 @@ export default function ProjectBrowse() {
         ))}
       </div>
 
-      {projects.length === 0 ? (
+      {catalogProjects.length === 0 ? (
         <p className="projectProgressEmpty">No projects in this group.</p>
       ) : (
         <ul className="projectsBrowseList">
-          {projects.map((project) => {
-            const progress = getProjectProgress(project);
-            const inProgress = project.draft != null;
-            return (
-              <li
-                key={`${project.alphabet}-${project.name}`}
-                className="projectsBrowseItem"
-              >
-                <BrowseThumb project={project} />
-                <div className="projectsBrowseBody">
-                  <p className="projectsBrowseKicker">{project.alphabet}</p>
-                  <h2 className="projectsBrowseName">{project.name}</h2>
-                  {project.description ? (
-                    <p className="projectsBrowseDescription">
-                      {project.description}
-                    </p>
-                  ) : null}
-                  {inProgress ? (
-                    <div className="projectsBrowseProgress">
-                      <div className="projectsBrowseProgressMeta">
-                        <span>{project.draft}</span>
-                        <span>{progress}%</span>
-                      </div>
-                      <div
-                        className="projectsBrowseTrack"
-                        role="progressbar"
-                        aria-valuenow={progress}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`${project.name} progress`}
-                      >
-                        <div
-                          className="projectsBrowseFill"
-                          style={{ width: `${progress}%` }}
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="projectsBrowseActions">
-                      <ProjectStatusCell
-                        fileUrl={project.fileUrl}
-                        fileName={project.fileName}
-                        fileType={project.fileType}
-                      />
-                    </div>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+          {catalogProjects.map((project) => (
+            <BrowseItem
+              key={`${project.alphabet}-${project.name}`}
+              project={project}
+            />
+          ))}
         </ul>
       )}
     </div>
