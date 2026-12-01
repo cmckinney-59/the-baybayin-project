@@ -88,7 +88,9 @@
   outline-offset: 3px;
 }
 
-.projectsBrowseSectionTitle {
+.projectsBrowseSectionTitle,
+.projectsTileSectionTitle,
+.projectsPage .collapsible-title {
   margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
@@ -143,7 +145,7 @@
 .projectsBrowseItem {
   display: flex;
   gap: 0.9rem;
-  align-items: flex-start;
+  align-items: stretch;
   padding: 0.75rem;
   border: 1px solid var(--button-border);
   border-radius: 10px;
@@ -151,11 +153,19 @@
   min-width: 0;
 }
 
-.projectsBrowseThumb {
+.projectsBrowseThumbSlot {
   position: relative;
-  flex: 0 0 4.5rem;
-  width: 4.5rem;
-  height: 6rem;
+  flex: 0 0 auto;
+  align-self: stretch;
+}
+
+.projectsBrowseThumb {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
   overflow: hidden;
   border-radius: 6px;
   border: 1px solid var(--button-border);
@@ -207,7 +217,8 @@
   color: rgb(26, 115, 232);
 }
 
-.dark-mode .projectsBrowseKicker {
+.dark-mode .projectsBrowseKicker,
+.dark-mode .projectProgressSectionTitle {
   color: #64b5f6;
 }
 
@@ -249,14 +260,72 @@
   overflow: hidden;
 }
 
+.projectsBrowseItem--progress {
+  border-color: color-mix(in srgb, var(--gold, var(--accent)) 55%, var(--button-border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold, var(--accent)) 14%, var(--bg-primary)),
+    var(--bg-primary) 3.5rem
+  );
+}
+
+.projectsBrowseItem--progress .projectsBrowseKicker {
+  color: var(--gold, var(--accent));
+}
+
+.projectsBrowseThumb--script {
+  background: color-mix(in srgb, var(--gold, var(--accent)) 16%, var(--bg-secondary));
+  border-color: color-mix(in srgb, var(--gold, var(--accent)) 45%, var(--button-border));
+}
+
+.projectsBrowseScriptSample {
+  display: block;
+  max-width: 100%;
+  padding: 0.2rem;
+  font-size: 1.2rem;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.projectsBrowseItem--progress .projectsBrowseTrack {
+  height: 0.55rem;
+}
+
 .projectsBrowseFill {
   height: 100%;
   border-radius: inherit;
   background: rgb(26, 115, 232);
 }
 
+.projectsBrowseItem--progress .projectsBrowseFill {
+  background: var(--gold, var(--accent));
+  animation: projectsBrowseFillIn 0.8s ease;
+}
+
+@keyframes projectsBrowseFillIn {
+  from {
+    width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectsBrowseItem--progress .projectsBrowseFill {
+    animation: none;
+  }
+}
+
 .dark-mode .projectsBrowseFill {
   background: #64b5f6;
+}
+
+.dark-mode .projectsBrowseItem--progress .projectsBrowseFill {
+  background: var(--gold, var(--accent));
+}
+
+.dark-mode .projectsBrowseItem--progress .projectsBrowseKicker {
+  color: var(--gold, var(--accent));
 }
 
 .projectsBrowseActions {
@@ -285,15 +354,11 @@
 .projectsTileSections {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .projectsTileSectionTitle {
-  margin: 0 0 0.85rem;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-align: left;
+  margin: 0 0 0.75rem;
 }
 
 .projectTile {
@@ -304,15 +369,33 @@
   gap: 0.5rem;
   padding: 0.75rem;
   border: 1px solid var(--button-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background-color: var(--bg-primary);
   min-width: 0;
+}
+
+.projectTile--progress {
+  border-color: color-mix(in srgb, var(--gold, var(--accent)) 55%, var(--button-border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold, var(--accent)) 14%, var(--bg-primary)),
+    var(--bg-primary) 3.5rem
+  );
+}
+
+.projectTile--progress .projectTilePreview {
+  background: color-mix(in srgb, var(--gold, var(--accent)) 16%, var(--bg-secondary));
+  border-color: color-mix(in srgb, var(--gold, var(--accent)) 45%, var(--button-border));
+}
+
+.projectTile--progress .projectTilePreviewKind {
+  color: var(--gold, var(--accent));
 }
 
 .projectTilePreview {
   position: relative;
   width: 100%;
-  aspect-ratio: 8.5 / 11;
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: 6px;
   border: 1px solid var(--button-border);
@@ -374,6 +457,10 @@
   color: #64b5f6;
 }
 
+.dark-mode .projectTile--progress .projectTilePreviewKind {
+  color: var(--gold, var(--accent));
+}
+
 .projectTilePreviewFile {
   font-size: 0.85rem;
   color: var(--text-secondary);
@@ -420,10 +507,12 @@
 }
 
 .projectProgressSectionTitle {
-  margin: 0 0 0.75rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  margin: 0 0 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(26, 115, 232);
   text-align: left;
 }
 
@@ -431,8 +520,8 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -441,10 +530,17 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  width: 11rem;
+  flex: 0 0 11rem;
+  box-sizing: border-box;
   padding: 1.25rem 1rem;
-  border: 1px solid var(--button-border);
-  border-radius: 8px;
-  background-color: var(--bg-primary);
+  border: 1px solid color-mix(in srgb, var(--gold, var(--accent)) 55%, var(--button-border));
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold, var(--accent)) 14%, var(--bg-primary)),
+    var(--bg-primary) 3.5rem
+  );
 }
 
 .projectProgressTileHeader {
@@ -461,13 +557,9 @@
 }
 
 .projectProgressCircleFill {
-  stroke: #007bff;
+  stroke: var(--gold, var(--accent));
   stroke-linecap: round;
   transition: stroke-dashoffset 0.3s ease;
-}
-
-.dark-mode .projectProgressCircleFill {
-  stroke: #64b5f6;
 }
 
 .projectProgressCircleText {
@@ -498,6 +590,120 @@
   color: var(--text-secondary);
 }
 
+.projectsPage > .collapsible-section {
+  max-width: none;
+  margin: 0.75rem 0 0;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--button-border);
+  border-radius: 10px;
+  text-align: left;
+  overflow: hidden;
+}
+
+.projectsPage > .projectsPageHeader + .collapsible-section {
+  margin-top: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.projectsPage > .projectsPageHeader + .collapsible-section .collapsible-header,
+.projectsPage > .projectsPageHeader + .collapsible-section .collapsible-header:hover {
+  width: auto;
+  padding: 0;
+  background: transparent;
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
+.projectsPage > .projectsPageHeader + .collapsible-section .collapsible-content-inner {
+  padding: 0.75rem 0 0;
+}
+
+.projectsPage .collapsible-header,
+.projectsPage .collapsible-header:hover {
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.projectsPage .collapsible-header:hover {
+  background: color-mix(in srgb, var(--button-border) 28%, transparent);
+}
+
+.projectsPage .collapsible-header:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.projectsPage .collapsible-icon {
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+
+.projectsPage .collapsible-content-inner {
+  padding: 0 1rem 1rem;
+}
+
+.projectsPage .alphabet-table {
+  margin: 0;
+  box-shadow: none;
+  outline: none;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.projectsPage .alphabet-table th {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--button-border);
+}
+
+.projectsPage .alphabet-table td,
+.projectsPage .alphabet-table td:first-child,
+.projectsPage .alphabet-table td:nth-child(2),
+.projectsPage .alphabet-table td:nth-child(3) {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  vertical-align: middle;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.projectsPage .alphabet-table td:first-child {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.projectsPage .alphabet-table th:last-child,
+.projectsPage .alphabet-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
 @media (max-width: 768px) {
   .projectsPage {
     padding: 0 0.5rem 1rem;
@@ -515,8 +721,9 @@
     align-self: flex-end;
   }
 
-  .projectProgressList {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  .projectProgressTile {
+    width: 9.5rem;
+    flex-basis: 9.5rem;
   }
 
   .projectsPage .alphabet-table {
@@ -536,7 +743,7 @@
 
 .projectsPage .alphabet-table .previewButton {
   display: inline-block;
-  margin: 0 0.5rem 0.25rem 0;
+  margin: 0 0.4rem 0 0;
   width: auto;
 }
 

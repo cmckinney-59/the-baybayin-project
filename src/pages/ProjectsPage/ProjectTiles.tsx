@@ -79,7 +79,10 @@ export default function ProjectTiles({ projects }: ProjectTilesProps) {
   return (
     <ul className="projectTileGrid">
       {projects.map((project) => (
-        <li key={project.name} className="projectTile">
+        <li
+          key={project.name}
+          className={project.draft ? "projectTile projectTile--progress" : "projectTile"}
+        >
           <ProjectTilePreview project={project} />
           <h3 className="projectTileName">{project.name}</h3>
           {showExperimentalFeatures && project.description ? (
