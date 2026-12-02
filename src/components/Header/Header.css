@@ -78,6 +78,11 @@
   white-space: nowrap;
 }
 
+/* Light theme has no body class; muted gray was too close to the gray header. */
+body:not([class*="mode"]) .header-tagline {
+  color: #333333;
+}
+
 .light-2-mode .header-wordmark,
 .dark-2-mode .header-wordmark {
   letter-spacing: 0.1em;
