@@ -47,7 +47,7 @@
 }
 
 .featured .navCardTitle {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .navCardIcon {
@@ -59,13 +59,13 @@
 .navCardIcon svg {
   width: 28px;
   height: 28px;
-  color: var(--icon-color);
+  color: var(--text-primary);
   transition: color 0.2s ease;
 }
 
 .navCard:hover .navCardIcon svg,
 .featured .navCardIcon svg {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .navCardTitle {
