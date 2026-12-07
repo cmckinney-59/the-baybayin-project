@@ -130,7 +130,7 @@
 }
 
 .about-social-link:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   opacity: 1;
 }
 
