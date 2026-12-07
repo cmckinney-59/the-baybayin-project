@@ -60,7 +60,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: var(--on-accent);
   text-decoration: none;
   border-radius: var(--radius-md, 10px);
