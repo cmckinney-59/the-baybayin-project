@@ -52,7 +52,7 @@
   font-size: 1rem;
   font-weight: 500;
   color: var(--on-accent);
-  background: var(--accent);
+  background: var(--accent-fill);
   border: none;
   border-radius: 8px;
   cursor: pointer;
