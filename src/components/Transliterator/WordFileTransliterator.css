@@ -52,16 +52,12 @@
 }
 
 .wordFileTransliteratorButton:hover:not(:disabled) {
-  border-color: rgb(26, 115, 232);
+  border-color: var(--accent-ink);
 }
 
 .wordFileTransliteratorButton:disabled {
   opacity: 0.65;
   cursor: wait;
-}
-
-.dark-mode .wordFileTransliteratorButton:hover:not(:disabled) {
-  border-color: #64b5f6;
 }
 
 .wordFileTransliteratorFileName {
@@ -77,17 +73,9 @@
 }
 
 .wordFileTransliteratorStatus.is-success {
-  color: #1b7a3d;
+  color: var(--status-success);
 }
 
 .wordFileTransliteratorStatus.is-error {
-  color: #c0392b;
-}
-
-.dark-mode .wordFileTransliteratorStatus.is-success {
-  color: #81c784;
-}
-
-.dark-mode .wordFileTransliteratorStatus.is-error {
-  color: #ef9a9a;
+  color: var(--status-error);
 }
