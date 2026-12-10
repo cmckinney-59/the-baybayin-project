@@ -50,7 +50,7 @@
 }
 
 .projectsViewToggle button.active {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: var(--on-accent);
 }
 
@@ -128,9 +128,9 @@
 }
 
 .projectsBrowseFilter.is-selected {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: var(--on-accent);
-  border-color: var(--accent);
+  border-color: var(--accent-fill);
 }
 
 .projectsBrowseList {
@@ -192,11 +192,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: rgb(26, 115, 232);
-}
-
-.dark-mode .projectsBrowseThumbLabel {
-  color: #64b5f6;
+  color: var(--accent-ink);
 }
 
 .projectsBrowseBody {
@@ -214,12 +210,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgb(26, 115, 232);
-}
-
-.dark-mode .projectsBrowseKicker,
-.dark-mode .projectProgressSectionTitle {
-  color: #64b5f6;
+  color: var(--accent-ink);
 }
 
 .projectsBrowseName {
@@ -270,7 +261,7 @@
 }
 
 .projectsBrowseItem--progress .projectsBrowseKicker {
-  color: var(--gold, var(--accent));
+  color: var(--accent-ink);
 }
 
 .projectsBrowseThumb--script {
@@ -296,11 +287,11 @@
 .projectsBrowseFill {
   height: 100%;
   border-radius: inherit;
-  background: rgb(26, 115, 232);
+  background: var(--accent-ink);
 }
 
 .projectsBrowseItem--progress .projectsBrowseFill {
-  background: var(--gold, var(--accent));
+  background: var(--accent-ink);
   animation: projectsBrowseFillIn 0.8s ease;
 }
 
@@ -314,18 +305,6 @@
   .projectsBrowseItem--progress .projectsBrowseFill {
     animation: none;
   }
-}
-
-.dark-mode .projectsBrowseFill {
-  background: #64b5f6;
-}
-
-.dark-mode .projectsBrowseItem--progress .projectsBrowseFill {
-  background: var(--gold, var(--accent));
-}
-
-.dark-mode .projectsBrowseItem--progress .projectsBrowseKicker {
-  color: var(--gold, var(--accent));
 }
 
 .projectsBrowseActions {
@@ -389,7 +368,7 @@
 }
 
 .projectTile--progress .projectTilePreviewKind {
-  color: var(--gold, var(--accent));
+  color: var(--accent-ink);
 }
 
 .projectTilePreview {
@@ -450,15 +429,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgb(26, 115, 232);
-}
-
-.dark-mode .projectTilePreviewKind {
-  color: #64b5f6;
-}
-
-.dark-mode .projectTile--progress .projectTilePreviewKind {
-  color: var(--gold, var(--accent));
+  color: var(--accent-ink);
 }
 
 .projectTilePreviewFile {
@@ -512,7 +483,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgb(26, 115, 232);
+  color: var(--accent-ink);
   text-align: left;
 }
 
@@ -557,7 +528,7 @@
 }
 
 .projectProgressCircleFill {
-  stroke: var(--gold, var(--accent));
+  stroke: var(--accent-ink);
   stroke-linecap: round;
   transition: stroke-dashoffset 0.3s ease;
 }
@@ -774,7 +745,7 @@
 }
 
 .downloadButton {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: var(--on-accent);
   border: none;
   padding: 10px 20px;

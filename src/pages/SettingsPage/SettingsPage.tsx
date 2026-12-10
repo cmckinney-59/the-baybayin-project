@@ -141,8 +141,8 @@ const THEME_GROUPS: ThemeGroup[] = [
         swatch: {
           bg: "#fafbfc",
           surface: "#0c2340",
-          accent: "#c5a572",
-          text: "#f4efe4",
+          accent: "#7a6140",
+          text: "#1c2430",
         },
       },
       {
@@ -151,7 +151,7 @@ const THEME_GROUPS: ThemeGroup[] = [
         blurb: "Deep navy night",
         swatch: {
           bg: "#0a1624",
-          surface: "#08131f",
+          surface: "#16324c",
           accent: "#c5a572",
           text: "#f0ebe3",
         },
@@ -174,8 +174,8 @@ const THEME_GROUPS: ThemeGroup[] = [
         swatch: {
           bg: "#f3f6fa",
           surface: "#002e5d",
-          accent: "#d6e4f5",
-          text: "#002e5d",
+          accent: "#002e5d",
+          text: "#102033",
         },
       },
     ],
@@ -191,8 +191,8 @@ const THEME_GROUPS: ThemeGroup[] = [
         swatch: {
           bg: "#f3ead7",
           surface: "#2a2118",
-          accent: "#b87333",
-          text: "#f3ead7",
+          accent: "#7a4a20",
+          text: "#2a2118",
         },
       },
       {
@@ -202,8 +202,8 @@ const THEME_GROUPS: ThemeGroup[] = [
         swatch: {
           bg: "#f7f2e8",
           surface: "#1e3a5f",
-          accent: "#c9a46a",
-          text: "#f7f2e8",
+          accent: "#705a38",
+          text: "#243044",
         },
       },
       {

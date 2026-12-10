@@ -29,9 +29,9 @@
 
 button.transliterator-empty-cta {
   margin: 0 auto;
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: var(--on-accent);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-fill);
 }
 
 button.transliterator-empty-cta:hover {

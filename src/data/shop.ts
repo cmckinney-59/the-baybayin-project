@@ -1,22 +1,95 @@
-import proclamationsDeseret from "../assets/images/shop/proclamations-deseret.jpg";
-import proclamationsAurebeshCanon from "../assets/images/shop/proclamations-aurebesh-canon.jpg";
-import proclamationsAurebeshLegends from "../assets/images/shop/proclamations-aurebesh-legends.jpg";
-import proclamationsBaybayin from "../assets/images/shop/proclamations-baybayin.jpg";
+import deseretSet2x2 from "../assets/images/shop/Proclamations/Deseret/Deseret 2x2.png";
+import deseretSet1x4 from "../assets/images/shop/Proclamations/Deseret/Deseret - 1x4.png";
+import deseretChrist from "../assets/images/shop/Proclamations/Deseret/Christ - Deseret.png";
+import deseretFamily from "../assets/images/shop/Proclamations/Deseret/Family - Deseret.png";
+import deseretRestoration from "../assets/images/shop/Proclamations/Deseret/Restoration - Deseret.png";
+import deseretFaith from "../assets/images/shop/Proclamations/Deseret/Faith - Deseret.png";
+
+import aurebeshCanonSet2x2 from "../assets/images/shop/Proclamations/Aurebesh/Canon/Aurebesh - Canon 2x2.png";
+import aurebeshCanonSet1x4 from "../assets/images/shop/Proclamations/Aurebesh/Canon/Aurebesh - Canon - 1x4.png";
+import aurebeshCanonChrist from "../assets/images/shop/Proclamations/Aurebesh/Canon/Christ - Aure - Can.png";
+import aurebeshCanonFamily from "../assets/images/shop/Proclamations/Aurebesh/Canon/Family - Aure - Can.png";
+import aurebeshCanonRestoration from "../assets/images/shop/Proclamations/Aurebesh/Canon/Restoration - Aure - Can.png";
+import aurebeshCanonFaith from "../assets/images/shop/Proclamations/Aurebesh/Canon/Faith - Aure - Can.png";
+
+import aurebeshLegendsSet2x2 from "../assets/images/shop/Proclamations/Aurebesh/Legends/Aurebesh - Legends 2x2.png";
+import aurebeshLegendsSet1x4 from "../assets/images/shop/Proclamations/Aurebesh/Legends/Aurebesh - Legends - 1x4.png";
+import aurebeshLegendsChrist from "../assets/images/shop/Proclamations/Aurebesh/Legends/Christ - Aure - Leg.png";
+import aurebeshLegendsFamily from "../assets/images/shop/Proclamations/Aurebesh/Legends/Family - Aure - Leg.png";
+import aurebeshLegendsRestoration from "../assets/images/shop/Proclamations/Aurebesh/Legends/Restoration - Aure - Leg.png";
+import aurebeshLegendsFaith from "../assets/images/shop/Proclamations/Aurebesh/Legends/Faith - Aure - Leg.png";
+
+import baybayinSet2x2 from "../assets/images/shop/Proclamations/Baybayin/Baybayin 2x2.png";
+import baybayinSet1x4 from "../assets/images/shop/Proclamations/Baybayin/Baybayin - 1x4.png";
+import baybayinChrist from "../assets/images/shop/Proclamations/Baybayin/Christ - Baybayin.png";
+import baybayinFamily from "../assets/images/shop/Proclamations/Baybayin/Family - Baybayin.png";
+import baybayinRestoration from "../assets/images/shop/Proclamations/Baybayin/Restoration - Baybayin.png";
+import baybayinFaith from "../assets/images/shop/Proclamations/Baybayin/Faith - Baybayin.png";
 
 export const SHOP_INTEREST_EMAIL = "the.baybayin.project@gmail.com";
 
 /** Server endpoint that creates a Stripe Checkout Session. Set in `.env` as VITE_CHECKOUT_API_URL. */
 export const CHECKOUT_API_URL = import.meta.env.VITE_CHECKOUT_API_URL ?? "";
 
+export type ShopImage = {
+  src: string;
+  alt: string;
+  label: string;
+};
+
 export type ShopProduct = {
   id: string;
   name: string;
   script: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  images: ShopImage[];
   status: "preorder";
 };
+
+function proclamationImages(
+  scriptName: string,
+  files: {
+    set2x2: string;
+    set1x4: string;
+    christ: string;
+    family: string;
+    restoration: string;
+    faith: string;
+  },
+): ShopImage[] {
+  return [
+    {
+      src: files.set2x2,
+      label: "2×2 set",
+      alt: `Four ${scriptName} proclamation prints hung in a two-by-two grid`,
+    },
+    {
+      src: files.set1x4,
+      label: "1×4 row",
+      alt: `Four ${scriptName} proclamation prints hung in a row`,
+    },
+    {
+      src: files.christ,
+      label: "Living Christ",
+      alt: `The Living Christ proclamation printed in the ${scriptName}`,
+    },
+    {
+      src: files.family,
+      label: "The Family",
+      alt: `The Family proclamation printed in the ${scriptName}`,
+    },
+    {
+      src: files.restoration,
+      label: "The Restoration",
+      alt: `The Restoration proclamation printed in the ${scriptName}`,
+    },
+    {
+      src: files.faith,
+      label: "Articles of Faith",
+      alt: `The Articles of Faith printed in the ${scriptName}`,
+    },
+  ];
+}
 
 export const SHOP_PRODUCTS: ShopProduct[] = [
   {
@@ -25,8 +98,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     script: "Deseret Alphabet",
     description:
       "The LDS Proclamations print set in the Deseret Alphabet — Living Christ, The Family, The Restoration, and The Articles of Faith.",
-    image: proclamationsDeseret,
-    imageAlt: "Deseret Alphabet proclamation print preview",
+    images: proclamationImages("Deseret Alphabet", {
+      set2x2: deseretSet2x2,
+      set1x4: deseretSet1x4,
+      christ: deseretChrist,
+      family: deseretFamily,
+      restoration: deseretRestoration,
+      faith: deseretFaith,
+    }),
     status: "preorder",
   },
   {
@@ -35,8 +114,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     script: "Aurebesh (Canon)",
     description:
       "The LDS Proclamations print set in Canon Aurebesh — Living Christ, The Family, The Restoration, and The Articles of Faith.",
-    image: proclamationsAurebeshCanon,
-    imageAlt: "Canon Aurebesh proclamation print preview",
+    images: proclamationImages("Canon Aurebesh", {
+      set2x2: aurebeshCanonSet2x2,
+      set1x4: aurebeshCanonSet1x4,
+      christ: aurebeshCanonChrist,
+      family: aurebeshCanonFamily,
+      restoration: aurebeshCanonRestoration,
+      faith: aurebeshCanonFaith,
+    }),
     status: "preorder",
   },
   {
@@ -45,8 +130,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     script: "Aurebesh (Legends)",
     description:
       "The LDS Proclamations print set in Legends Aurebesh — Living Christ, The Family, The Restoration, and The Articles of Faith.",
-    image: proclamationsAurebeshLegends,
-    imageAlt: "Legends Aurebesh proclamation print preview",
+    images: proclamationImages("Legends Aurebesh", {
+      set2x2: aurebeshLegendsSet2x2,
+      set1x4: aurebeshLegendsSet1x4,
+      christ: aurebeshLegendsChrist,
+      family: aurebeshLegendsFamily,
+      restoration: aurebeshLegendsRestoration,
+      faith: aurebeshLegendsFaith,
+    }),
     status: "preorder",
   },
   {
@@ -55,8 +146,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     script: "Tagalog Baybayin",
     description:
       "The LDS Proclamations print set in Tagalog Baybayin — Living Christ, The Family, The Restoration, and The Articles of Faith.",
-    image: proclamationsBaybayin,
-    imageAlt: "Tagalog Baybayin proclamation print preview",
+    images: proclamationImages("Tagalog Baybayin", {
+      set2x2: baybayinSet2x2,
+      set1x4: baybayinSet1x4,
+      christ: baybayinChrist,
+      family: baybayinFamily,
+      restoration: baybayinRestoration,
+      faith: baybayinFaith,
+    }),
     status: "preorder",
   },
 ];
