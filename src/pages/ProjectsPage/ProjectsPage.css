@@ -159,6 +159,12 @@
   align-self: stretch;
 }
 
+.projectsBrowseThumbSlot--cover {
+  flex: 0 0 11rem;
+  width: 11rem;
+  align-self: center;
+}
+
 .projectsBrowseThumb {
   position: absolute;
   inset: 0;
@@ -267,6 +273,15 @@
 .projectsBrowseThumb--script {
   background: color-mix(in srgb, var(--gold, var(--accent)) 16%, var(--bg-secondary));
   border-color: color-mix(in srgb, var(--gold, var(--accent)) 45%, var(--button-border));
+}
+
+.projectsBrowseThumbImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--button-border);
+  background: #0b1220;
 }
 
 .projectsBrowseScriptSample {
@@ -413,6 +428,15 @@
   border-radius: 0;
 }
 
+.projectTilePreviewImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #0b1220;
+}
+
 .projectTilePreviewFallback {
   height: 100%;
   display: flex;
@@ -512,6 +536,18 @@
     color-mix(in srgb, var(--gold, var(--accent)) 14%, var(--bg-primary)),
     var(--bg-primary) 3.5rem
   );
+}
+
+.projectProgressCover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 6px;
+  border: 1px solid var(--button-border);
+  margin-bottom: 0.85rem;
+  background: #0b1220;
 }
 
 .projectProgressTileHeader {

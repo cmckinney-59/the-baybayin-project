@@ -9,6 +9,8 @@ import angMgaSaliganPdf from "../../assets/projects/Baybayin/AngMgaSaliganNgPana
 import angMgaSaliganParallelPdf from "../../assets/projects/Baybayin/AngMgaSaliganNgPananampalataya/AngMgaSaliganNgPananampalataya_Parallel.pdf";
 import angMagAnakPdf from "../../assets/projects/Baybayin/AngMagAnak/AngMagAnak.pdf";
 import angMagAnakParallelPdf from "../../assets/projects/Baybayin/AngMagAnak/AngMagAnak_Parallel.pdf";
+import angBagongTipanCover from "../../assets/projects/Baybayin/AngBagongTipan/BagongTipanCover.png";
+import angAklatNiMormonCover from "../../assets/projects/Baybayin/AngAklatNiMormon/AklatNiMormonCover.png";
 import type { Project } from "../../models/models";
 
 export const PROJECTS_DATA: Project[] = [
@@ -100,11 +102,13 @@ export const PROJECTS_DATA: Project[] = [
     draft: "Second Draft",
     progress: 55,
     description: "Tagalog New Testament",
+    imageUrl: angBagongTipanCover,
   },
   {
     name: "Ang Aklat ni Mormon",
     draft: "Third Draft",
     progress: 47,
     description: "Tagalog Book of Mormon",
+    imageUrl: angAklatNiMormonCover,
   },
 ];

@@ -88,6 +88,7 @@ function ScriptSample({
 function BrowseItem({ project }: { project: ProjectEntry }) {
   const progress = getProjectProgress(project);
   const inProgress = project.draft != null;
+  const hasCover = Boolean(inProgress && project.imageUrl);
   const slotRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -95,6 +96,11 @@ function BrowseItem({ project }: { project: ProjectEntry }) {
     const slot = slotRef.current;
     const body = bodyRef.current;
     if (!slot || !body) return;
+
+    if (hasCover) {
+      slot.style.width = "";
+      return;
+    }
 
     const sync = () => {
       const height = Math.round(body.getBoundingClientRect().height);
@@ -105,7 +111,7 @@ function BrowseItem({ project }: { project: ProjectEntry }) {
     const observer = new ResizeObserver(sync);
     observer.observe(body);
     return () => observer.disconnect();
-  }, []);
+  }, [hasCover]);
 
   return (
     <li
@@ -115,11 +121,30 @@ function BrowseItem({ project }: { project: ProjectEntry }) {
           : "projectsBrowseItem"
       }
     >
-      <div className="projectsBrowseThumbSlot" ref={slotRef}>
+      <div
+        className={
+          hasCover
+            ? "projectsBrowseThumbSlot projectsBrowseThumbSlot--cover"
+            : "projectsBrowseThumbSlot"
+        }
+        ref={slotRef}
+      >
         {inProgress ? (
-          <div className="projectsBrowseThumb projectsBrowseThumb--script" aria-hidden="true">
-            <ScriptSample alphabet={project.alphabet} name={project.name} />
-          </div>
+          project.imageUrl ? (
+            <img
+              className="projectsBrowseThumbImage"
+              src={project.imageUrl}
+              alt=""
+              loading="lazy"
+            />
+          ) : (
+            <div
+              className="projectsBrowseThumb projectsBrowseThumb--script"
+              aria-hidden="true"
+            >
+              <ScriptSample alphabet={project.alphabet} name={project.name} />
+            </div>
+          )
         ) : (
           <BrowseThumb project={project} />
         )}

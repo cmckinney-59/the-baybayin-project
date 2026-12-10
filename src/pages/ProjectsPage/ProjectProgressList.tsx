@@ -90,6 +90,14 @@ function ProjectProgressTile({ project }: ProjectProgressTileProps) {
 
   return (
     <li className="projectProgressTile">
+      {project.imageUrl ? (
+        <img
+          className="projectProgressCover"
+          src={project.imageUrl}
+          alt=""
+          loading="lazy"
+        />
+      ) : null}
       <CircularProgress progress={progress} label={project.name} />
       <div className="projectProgressTileHeader">
         <p className="projectProgressName">{project.name}</p>

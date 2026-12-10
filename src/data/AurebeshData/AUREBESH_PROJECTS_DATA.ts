@@ -15,6 +15,7 @@ import theArticlesOfFaithCanonPdf from "../../assets/projects/Aurebesh/TheArticl
 import theArticlesOfFaithCanonParallelPdf from "../../assets/projects/Aurebesh/TheArticlesOfFaith/TheArticlesOfFaith_Aurebesh_Canon_Parallel.pdf";
 import theArticlesOfFaithLegendsPdf from "../../assets/projects/Aurebesh/TheArticlesOfFaith/TheArticlesOfFaith_Aurebesh_Legends.pdf";
 import theArticlesOfFaithLegendsParallelPdf from "../../assets/projects/Aurebesh/TheArticlesOfFaith/TheArticlesOfFaith_Aurebesh_Legends_Parallel.pdf";
+import theBookOfMormonCover from "../../assets/projects/Aurebesh/TheBookOfMormon/BookOfMormonCover.png";
 
 export const PROJECTS_DATA: Project[] = [
   {
@@ -136,7 +137,8 @@ export const PROJECTS_DATA: Project[] = [
   {
     name: "The Book of Mormon",
     draft: "Second Draft",
-    progress: 72,
+    progress: 78,
     description: "English Book of Mormon in Aurebesh.",
+    imageUrl: theBookOfMormonCover,
   },
 ];

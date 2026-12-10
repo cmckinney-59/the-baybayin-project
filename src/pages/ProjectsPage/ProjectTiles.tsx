@@ -33,6 +33,15 @@ function ProjectTilePreview({ project }: { project: Project }) {
         <span className="projectTilePreviewFile">{project.fileName}</span>
       </div>
     );
+  } else if (project.imageUrl) {
+    body = (
+      <img
+        className="projectTilePreviewImage"
+        src={project.imageUrl}
+        alt=""
+        loading="lazy"
+      />
+    );
   } else {
     body = (
       <div className="projectTilePreviewFallback">
