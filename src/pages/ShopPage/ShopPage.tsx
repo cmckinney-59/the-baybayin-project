@@ -442,7 +442,6 @@ export default function ShopPage() {
               <div className="shop-card-body">
                 <p className="shop-card-status">Pre-order</p>
                 <h3 className="shop-card-title">{product.name}</h3>
-                <p className="shop-card-script">{product.script}</p>
                 <p className="shop-card-specs">{SHOP_PRINT_SPECS}</p>
                 <div className="shop-card-description">
                   {product.description.map((paragraph) => (

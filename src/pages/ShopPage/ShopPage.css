@@ -425,13 +425,6 @@ button.shop-thumb:focus-visible {
   line-height: 1.3;
 }
 
-.shop-card-script {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
 .shop-card-specs {
   margin: 0;
   font-size: 0.88rem;

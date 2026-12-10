@@ -47,7 +47,6 @@ export type ShopImage = {
 export type ShopProduct = {
   id: string;
   name: string;
-  script: string;
   description: string[];
   images: ShopImage[];
   status: "preorder";
@@ -101,8 +100,7 @@ function proclamationImages(
 export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: "proclamations-deseret",
-    name: "The LDS Proclamations: Deseret",
-    script: "Deseret Alphabet",
+    name: "The LDS Proclamations: Deseret Alphabet",
     description: [
       PROCLAMATIONS_BLURB,
       "The Deseret Alphabet is a phonetic writing system commissioned by Brigham Young in the mid-1800s for Latter-day Saints. This set renders the proclamations in that historic alphabet.",
@@ -119,8 +117,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "proclamations-aurebesh-canon",
-    name: "The LDS Proclamations: Aurebesh Canon",
-    script: "Aurebesh (Canon)",
+    name: "The LDS Proclamations: Aurebesh Alphabet (Canon)",
     description: [
       PROCLAMATIONS_BLURB,
       "Aurebesh is a writing system inspired by Star Wars. This Canon edition uses the letterforms and mapping familiar from current Star Wars media.",
@@ -137,8 +134,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "proclamations-aurebesh-legends",
-    name: "The LDS Proclamations: Aurebesh Legends",
-    script: "Aurebesh (Legends)",
+    name: "The LDS Proclamations: Aurebesh Alphabet (Legends)",
     description: [
       PROCLAMATIONS_BLURB,
       "Aurebesh is a writing system inspired by Star Wars. This Legends edition uses the older Legends-style Aurebesh mapping and letterforms.",
@@ -155,8 +151,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "proclamations-baybayin",
-    name: "The LDS Proclamations: Tagalog Baybayin",
-    script: "Tagalog Baybayin",
+    name: "The LDS Proclamations: Baybayin Abugida",
     description: [
       PROCLAMATIONS_BLURB,
       "Baybayin is a traditional Filipino abugida — a pre-colonial Philippine writing system. This set presents the proclamations in the Tagalog language written in the Baybayin abugida.",
