@@ -456,14 +456,14 @@ export default function ShopPage() {
                     disabled={loadingId === product.id}
                     onClick={() => handlePreorder(product.id)}
                   >
-                    {loadingId === product.id ? "Redirecting…" : "Pre-order"}
+                    {loadingId === product.id ? "Redirecting…" : "Pre-order now!"}
                   </button>
                 ) : (
                   <a
                     className="shop-card-action"
                     href={shopInterestMailto(product.name)}
                   >
-                    Pre-order
+                    Pre-order now!
                   </a>
                 )}
               </div>
