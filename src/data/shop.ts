@@ -28,6 +28,13 @@ import baybayinFaith from "../assets/images/shop/Proclamations/Baybayin/Faith - 
 
 export const SHOP_INTEREST_EMAIL = "the.baybayin.project@gmail.com";
 
+/** Shared print specs for proclamation sets. */
+export const SHOP_PRINT_SPECS =
+  "8.5×11 · ivory premium cardstock · black and white";
+
+const PROCLAMATIONS_BLURB =
+  "Each set includes four Latter-day Saint proclamations as display prints: The Living Christ, The Family: A Proclamation to the World, The Restoration of the Fulness of the Gospel of Jesus Christ, and The Articles of Faith.";
+
 /** Server endpoint that creates a Stripe Checkout Session. Set in `.env` as VITE_CHECKOUT_API_URL. */
 export const CHECKOUT_API_URL = import.meta.env.VITE_CHECKOUT_API_URL ?? "";
 
@@ -41,7 +48,7 @@ export type ShopProduct = {
   id: string;
   name: string;
   script: string;
-  description: string;
+  description: string[];
   images: ShopImage[];
   status: "preorder";
 };
@@ -96,8 +103,10 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "proclamations-deseret",
     name: "The LDS Proclamations: Deseret",
     script: "Deseret Alphabet",
-    description:
-      "The LDS Proclamations print set in the Deseret Alphabet — Living Christ, The Family, The Restoration, and The Articles of Faith.",
+    description: [
+      PROCLAMATIONS_BLURB,
+      "The Deseret Alphabet is a phonetic writing system commissioned by Brigham Young in the mid-1800s for Latter-day Saints. This set renders the proclamations in that historic alphabet.",
+    ],
     images: proclamationImages("Deseret Alphabet", {
       set2x2: deseretSet2x2,
       set1x4: deseretSet1x4,
@@ -112,8 +121,10 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "proclamations-aurebesh-canon",
     name: "The LDS Proclamations: Aurebesh Canon",
     script: "Aurebesh (Canon)",
-    description:
-      "The LDS Proclamations print set in Canon Aurebesh — Living Christ, The Family, The Restoration, and The Articles of Faith.",
+    description: [
+      PROCLAMATIONS_BLURB,
+      "Aurebesh is a writing system inspired by Star Wars. This Canon edition uses the letterforms and mapping familiar from current Star Wars media.",
+    ],
     images: proclamationImages("Canon Aurebesh", {
       set2x2: aurebeshCanonSet2x2,
       set1x4: aurebeshCanonSet1x4,
@@ -128,8 +139,10 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "proclamations-aurebesh-legends",
     name: "The LDS Proclamations: Aurebesh Legends",
     script: "Aurebesh (Legends)",
-    description:
-      "The LDS Proclamations print set in Legends Aurebesh — Living Christ, The Family, The Restoration, and The Articles of Faith.",
+    description: [
+      PROCLAMATIONS_BLURB,
+      "Aurebesh is a writing system inspired by Star Wars. This Legends edition uses the older Legends-style Aurebesh mapping and letterforms.",
+    ],
     images: proclamationImages("Legends Aurebesh", {
       set2x2: aurebeshLegendsSet2x2,
       set1x4: aurebeshLegendsSet1x4,
@@ -144,8 +157,10 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "proclamations-baybayin",
     name: "The LDS Proclamations: Tagalog Baybayin",
     script: "Tagalog Baybayin",
-    description:
-      "The LDS Proclamations print set in Tagalog Baybayin — Living Christ, The Family, The Restoration, and The Articles of Faith.",
+    description: [
+      PROCLAMATIONS_BLURB,
+      "Baybayin is a traditional Filipino abugida — a pre-colonial Philippine writing system. This set presents the proclamations in the Tagalog language written in the Baybayin abugida.",
+    ],
     images: proclamationImages("Tagalog Baybayin", {
       set2x2: baybayinSet2x2,
       set1x4: baybayinSet1x4,

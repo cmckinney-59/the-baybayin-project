@@ -10,6 +10,7 @@ import {
 } from "react-icons/ai";
 import PageTitle from "../../components/PageTitle/PageTitle";
 import {
+  SHOP_PRINT_SPECS,
   SHOP_PRODUCTS,
   shopHasLiveCheckout,
   shopInterestMailto,
@@ -333,17 +334,12 @@ function ShopProductGallery({ product }: { product: ShopProduct }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const current = product.images[index];
 
-  function openAt(imageIndex: number) {
-    setIndex(imageIndex);
-    setLightboxOpen(true);
-  }
-
   return (
     <div className="shop-gallery">
       <button
         type="button"
         className="shop-card-image-button"
-        onClick={() => openAt(index)}
+        onClick={() => setLightboxOpen(true)}
         aria-label={`View larger: ${current.label}`}
       >
         <img
@@ -365,8 +361,8 @@ function ShopProductGallery({ product }: { product: ShopProduct }) {
             type="button"
             className="shop-thumb"
             aria-pressed={imageIndex === index}
-            aria-label={`View larger: ${image.label}`}
-            onClick={() => openAt(imageIndex)}
+            aria-label={image.label}
+            onClick={() => setIndex(imageIndex)}
           >
             <img src={image.src} alt="" />
             <span className="shop-thumb-label">{image.label}</span>
@@ -443,12 +439,16 @@ export default function ShopPage() {
         <ul className="shop-grid">
           {SHOP_PRODUCTS.map((product) => (
             <li key={product.id} className="shop-card">
-              <ShopProductGallery product={product} />
               <div className="shop-card-body">
                 <p className="shop-card-status">Pre-order</p>
                 <h3 className="shop-card-title">{product.name}</h3>
                 <p className="shop-card-script">{product.script}</p>
-                <p className="shop-card-description">{product.description}</p>
+                <p className="shop-card-specs">{SHOP_PRINT_SPECS}</p>
+                <div className="shop-card-description">
+                  {product.description.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
                 {checkoutReady ? (
                   <button
                     type="button"
@@ -467,6 +467,7 @@ export default function ShopPage() {
                   </a>
                 )}
               </div>
+              <ShopProductGallery product={product} />
             </li>
           ))}
         </ul>

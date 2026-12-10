@@ -25,7 +25,7 @@
 }
 
 .shop-intro p,
-.shop-card-description {
+.shop-card-description p {
   margin: 0;
   font-size: 1.05rem;
   line-height: 1.7;
@@ -432,7 +432,17 @@ button.shop-thumb:focus-visible {
   color: var(--text-primary);
 }
 
+.shop-card-specs {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
 .shop-card-description {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   margin: 0.2rem 0 0.75rem;
 }
 
@@ -446,6 +456,48 @@ button.shop-thumb:focus-visible {
     grid-template-columns: minmax(16rem, 22rem) 1fr;
     gap: 1.5rem;
     align-items: start;
+  }
+
+  .shop-gallery {
+    order: -1;
+  }
+}
+
+@media (max-width: 699px) {
+  .shop-card-body {
+    gap: 0.4rem;
+  }
+
+  .shop-card-description {
+    margin: 0.15rem 0 0.5rem;
+  }
+
+  .shop-card-action {
+    margin-bottom: 0.15rem;
+  }
+
+  .shop-card-image {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .shop-thumbs {
+    display: flex;
+    grid-template-columns: none;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  button.shop-thumb {
+    flex: 0 0 4.75rem;
+    scroll-snap-align: start;
+  }
+
+  .shop-thumb-label {
+    font-size: 0.62rem;
   }
 }
 
