@@ -177,11 +177,21 @@ export async function startCheckout(productId: string): Promise<string> {
     throw new Error("Checkout API URL is not configured.");
   }
 
-  const response = await fetch(CHECKOUT_API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ productId }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(CHECKOUT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productId }),
+    });
+  } catch {
+    const isLocalApi = /localhost|127\.0\.0\.1/.test(CHECKOUT_API_URL);
+    throw new Error(
+      isLocalApi
+        ? "Checkout server is not reachable. For local testing, run `npm run dev:server` (or `npm run dev:all`). The live GitHub Pages site needs a hosted checkout API URL, not localhost."
+        : "Checkout server is not reachable. Check that the checkout API is running and that VITE_CHECKOUT_API_URL points at it.",
+    );
+  }
 
   const data = (await response.json()) as { url?: string; error?: string };
 
