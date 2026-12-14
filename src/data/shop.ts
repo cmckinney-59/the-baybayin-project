@@ -1,3 +1,4 @@
+import deseretPhysical from "../assets/images/shop/Proclamations/Deseret/Deseret Physical Shot.png";
 import deseretSet2x2 from "../assets/images/shop/Proclamations/Deseret/Deseret 2x2.png";
 import deseretSet1x4 from "../assets/images/shop/Proclamations/Deseret/Deseret - 1x4.png";
 import deseretChrist from "../assets/images/shop/Proclamations/Deseret/Christ - Deseret.png";
@@ -5,6 +6,7 @@ import deseretFamily from "../assets/images/shop/Proclamations/Deseret/Family - 
 import deseretRestoration from "../assets/images/shop/Proclamations/Deseret/Restoration - Deseret.png";
 import deseretFaith from "../assets/images/shop/Proclamations/Deseret/Faith - Deseret.png";
 
+import aurebeshCanonPhysical from "../assets/images/shop/Proclamations/Aurebesh/Aurebesh Canon Physical Shot.png";
 import aurebeshCanonSet2x2 from "../assets/images/shop/Proclamations/Aurebesh/Canon/Aurebesh - Canon 2x2.png";
 import aurebeshCanonSet1x4 from "../assets/images/shop/Proclamations/Aurebesh/Canon/Aurebesh - Canon - 1x4.png";
 import aurebeshCanonChrist from "../assets/images/shop/Proclamations/Aurebesh/Canon/Christ - Aure - Can.png";
@@ -12,6 +14,7 @@ import aurebeshCanonFamily from "../assets/images/shop/Proclamations/Aurebesh/Ca
 import aurebeshCanonRestoration from "../assets/images/shop/Proclamations/Aurebesh/Canon/Restoration - Aure - Can.png";
 import aurebeshCanonFaith from "../assets/images/shop/Proclamations/Aurebesh/Canon/Faith - Aure - Can.png";
 
+import aurebeshLegendsPhysical from "../assets/images/shop/Proclamations/Aurebesh/Aurebesh Legends Physical Shot.png";
 import aurebeshLegendsSet2x2 from "../assets/images/shop/Proclamations/Aurebesh/Legends/Aurebesh - Legends 2x2.png";
 import aurebeshLegendsSet1x4 from "../assets/images/shop/Proclamations/Aurebesh/Legends/Aurebesh - Legends - 1x4.png";
 import aurebeshLegendsChrist from "../assets/images/shop/Proclamations/Aurebesh/Legends/Christ - Aure - Leg.png";
@@ -19,6 +22,7 @@ import aurebeshLegendsFamily from "../assets/images/shop/Proclamations/Aurebesh/
 import aurebeshLegendsRestoration from "../assets/images/shop/Proclamations/Aurebesh/Legends/Restoration - Aure - Leg.png";
 import aurebeshLegendsFaith from "../assets/images/shop/Proclamations/Aurebesh/Legends/Faith - Aure - Leg.png";
 
+import baybayinPhysical from "../assets/images/shop/Proclamations/Baybayin/Baybayin Physical Shot.png";
 import baybayinSet2x2 from "../assets/images/shop/Proclamations/Baybayin/Baybayin 2x2.png";
 import baybayinSet1x4 from "../assets/images/shop/Proclamations/Baybayin/Baybayin - 1x4.png";
 import baybayinChrist from "../assets/images/shop/Proclamations/Baybayin/Christ - Baybayin.png";
@@ -55,6 +59,7 @@ export type ShopProduct = {
 function proclamationImages(
   scriptName: string,
   files: {
+    physical: string;
     set2x2: string;
     set1x4: string;
     christ: string;
@@ -64,6 +69,11 @@ function proclamationImages(
   },
 ): ShopImage[] {
   return [
+    {
+      src: files.physical,
+      label: "Printed set",
+      alt: `Four ${scriptName} proclamation prints fanned out on a wooden table`,
+    },
     {
       src: files.set2x2,
       label: "2×2 set",
@@ -106,6 +116,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
       "The Deseret Alphabet is a phonetic writing system commissioned by Brigham Young in the mid-1800s for Latter-day Saints. This set renders the proclamations in that historic alphabet.",
     ],
     images: proclamationImages("Deseret Alphabet", {
+      physical: deseretPhysical,
       set2x2: deseretSet2x2,
       set1x4: deseretSet1x4,
       christ: deseretChrist,
@@ -123,6 +134,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
       "Aurebesh is a writing system inspired by Star Wars. This Canon edition uses the letterforms and mapping familiar from current Star Wars media.",
     ],
     images: proclamationImages("Canon Aurebesh", {
+      physical: aurebeshCanonPhysical,
       set2x2: aurebeshCanonSet2x2,
       set1x4: aurebeshCanonSet1x4,
       christ: aurebeshCanonChrist,
@@ -140,6 +152,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
       "Aurebesh is a writing system inspired by Star Wars. This Legends edition uses the older Legends-style Aurebesh mapping and letterforms.",
     ],
     images: proclamationImages("Legends Aurebesh", {
+      physical: aurebeshLegendsPhysical,
       set2x2: aurebeshLegendsSet2x2,
       set1x4: aurebeshLegendsSet1x4,
       christ: aurebeshLegendsChrist,
@@ -157,6 +170,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
       "Baybayin is a traditional Filipino abugida — a pre-colonial Philippine writing system. This set presents the proclamations in the Tagalog language written in the Baybayin abugida.",
     ],
     images: proclamationImages("Tagalog Baybayin", {
+      physical: baybayinPhysical,
       set2x2: baybayinSet2x2,
       set1x4: baybayinSet1x4,
       christ: baybayinChrist,
