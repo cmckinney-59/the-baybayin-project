@@ -16,6 +16,7 @@ import {
 } from "react-icons/ai";
 import { PiTranslate, PiTranslateFill } from "react-icons/pi";
 import { useAlphabet } from "../../contexts/AlphabetContext";
+import { useCart } from "../../contexts/CartContext";
 import { alphabetNameToRouteSegment } from "../../data/ALPHABETS_DATA";
 
 type NavigationProps = {
@@ -29,6 +30,7 @@ export default function Navigation({
 }: NavigationProps): JSX.Element {
   const location = useLocation();
   const { currentAlphabet } = useAlphabet();
+  const { itemCount } = useCart();
   const transliteratorPath = currentAlphabet
     ? `/transliterator/${alphabetNameToRouteSegment(currentAlphabet)}`
     : "/transliterator";
@@ -124,15 +126,31 @@ export default function Navigation({
             <Link
               to="/shop"
               onClick={onNavigate}
-              title="Shop"
+              title={
+                itemCount > 0
+                  ? `Shop, ${itemCount} ${itemCount === 1 ? "set" : "sets"} in cart`
+                  : "Shop"
+              }
               className={linkClass("/shop")}
               aria-current={isActiveRoute("/shop") ? "page" : undefined}
+              aria-label={
+                itemCount > 0
+                  ? `Shop, ${itemCount} ${itemCount === 1 ? "set" : "sets"} in cart`
+                  : undefined
+              }
             >
-              {isActiveRoute("/shop") ? (
-                <AiFillShopping className="nav-icon" />
-              ) : (
-                <AiOutlineShopping className="nav-icon" />
-              )}
+              <span className="nav-icon-wrap">
+                {isActiveRoute("/shop") ? (
+                  <AiFillShopping className="nav-icon" />
+                ) : (
+                  <AiOutlineShopping className="nav-icon" />
+                )}
+                {itemCount > 0 && (
+                  <span className="nav-cart-count" aria-hidden="true">
+                    {itemCount > 99 ? "99+" : itemCount}
+                  </span>
+                )}
+              </span>
               <span className="nav-text">Shop</span>
             </Link>
           </li>

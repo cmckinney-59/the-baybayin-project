@@ -9,11 +9,14 @@ import {
   AiOutlineZoomOut,
 } from "react-icons/ai";
 import PageTitle from "../../components/PageTitle/PageTitle";
+import { useCart } from "../../contexts/CartContext";
 import {
+  SHOP_MAX_QUANTITY,
   SHOP_PRINT_SPECS,
   SHOP_PRODUCTS,
+  getShopProduct,
+  shopCartMailto,
   shopHasLiveCheckout,
-  shopInterestMailto,
   startCheckout,
   type ShopImage,
   type ShopProduct,
@@ -383,44 +386,320 @@ function ShopProductGallery({ product }: { product: ShopProduct }) {
   );
 }
 
-export default function ShopPage() {
-  const checkoutReady = shopHasLiveCheckout();
-  const [searchParams] = useSearchParams();
-  const checkoutStatus = searchParams.get("checkout");
-  const [loadingId, setLoadingId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+function setsLabel(count: number): string {
+  return `${count} ${count === 1 ? "set" : "sets"}`;
+}
 
-  async function handlePreorder(productId: string) {
-    setError(null);
-    setLoadingId(productId);
-    try {
-      const url = await startCheckout(productId);
-      window.location.assign(url);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Checkout failed.");
-      setLoadingId(null);
+function QuantityStepper({
+  value,
+  min,
+  max,
+  label,
+  onChange,
+  disabled,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  label: string;
+  onChange: (quantity: number) => void;
+  disabled?: boolean;
+}) {
+  const [text, setText] = useState(String(value));
+  const [lastValue, setLastValue] = useState(value);
+
+  if (value !== lastValue) {
+    setLastValue(value);
+    setText(String(value));
+  }
+
+  function commit(raw: string) {
+    const parsed = Number(raw);
+    if (!Number.isInteger(parsed)) {
+      setText(String(value));
+      return;
     }
+    onChange(Math.min(max, Math.max(min, parsed)));
   }
 
   return (
-    <article className="shop-page">
+    <div className="shop-qty" role="group" aria-label={label}>
+      <button
+        type="button"
+        aria-label="Decrease quantity"
+        disabled={disabled || value <= min}
+        onClick={() => onChange(value - 1)}
+      >
+        −
+      </button>
+      <input
+        type="text"
+        inputMode="numeric"
+        aria-label="Quantity"
+        value={text}
+        disabled={disabled}
+        onChange={(event) => setText(event.target.value.replace(/[^\d]/g, ""))}
+        onBlur={() => commit(text)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") event.currentTarget.blur();
+        }}
+      />
+      <button
+        type="button"
+        aria-label="Increase quantity"
+        disabled={disabled || value >= max}
+        onClick={() => onChange(value + 1)}
+      >
+        +
+      </button>
+    </div>
+  );
+}
+
+function CartCheckout({
+  checkoutReady,
+  checkingOut,
+  mailto,
+  onCheckout,
+  className,
+}: {
+  checkoutReady: boolean;
+  checkingOut: boolean;
+  mailto: string;
+  onCheckout: () => void;
+  className: string;
+}) {
+  if (checkoutReady) {
+    return (
+      <button
+        type="button"
+        className={className}
+        disabled={checkingOut}
+        onClick={onCheckout}
+      >
+        {checkingOut ? "Redirecting…" : "Pre-order now!"}
+      </button>
+    );
+  }
+
+  return (
+    <a className={className} href={mailto}>
+      Pre-order now!
+    </a>
+  );
+}
+
+function ShopProductCard({
+  product,
+  disabled,
+}: {
+  product: ShopProduct;
+  disabled: boolean;
+}) {
+  const { items, addItem } = useCart();
+  const inCart =
+    items.find((item) => item.productId === product.id)?.quantity ?? 0;
+  const room = SHOP_MAX_QUANTITY - inCart;
+  const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    if (room >= 1 && quantity > room) setQuantity(room);
+  }, [quantity, room]);
+
+  return (
+    <li className="shop-card">
+      <div className="shop-card-body">
+        <p className="shop-card-status">Pre-order</p>
+        <h3 className="shop-card-title">{product.name}</h3>
+        <p className="shop-card-specs">{SHOP_PRINT_SPECS}</p>
+        <div className="shop-card-description">
+          {product.description.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <div className="shop-add">
+          <QuantityStepper
+            value={room >= 1 ? quantity : 1}
+            min={1}
+            max={Math.max(room, 1)}
+            label={`How many ${product.name} sets to add`}
+            disabled={disabled || room < 1}
+            onChange={setQuantity}
+          />
+          <button
+            type="button"
+            className="shop-card-action"
+            disabled={disabled || room < 1}
+            onClick={() => addItem(product.id, quantity)}
+          >
+            {room < 1 ? "Maximum in cart" : "Add to cart"}
+          </button>
+        </div>
+        {inCart > 0 && (
+          <p className="shop-in-cart">{setsLabel(inCart)} in cart</p>
+        )}
+      </div>
+      <ShopProductGallery product={product} />
+    </li>
+  );
+}
+
+function ShopCart({
+  checkoutReady,
+  checkingOut,
+  onCheckout,
+}: {
+  checkoutReady: boolean;
+  checkingOut: boolean;
+  onCheckout: () => void;
+}) {
+  const { items, itemCount, setQuantity, removeItem } = useCart();
+  const lines = items.flatMap((item) => {
+    const product = getShopProduct(item.productId);
+    return product ? [{ item, product }] : [];
+  });
+  const mailto = shopCartMailto(
+    lines.map(({ item, product }) => ({
+      name: product.name,
+      quantity: item.quantity,
+    })),
+  );
+
+  return (
+    <section className="shop-cart" id="shop-cart" aria-labelledby="shop-cart-title">
+      <h2 id="shop-cart-title" className="shop-section-title">
+        Your cart
+      </h2>
+      {lines.length === 0 ? (
+        <p className="shop-cart-empty">
+          Your cart is empty. Add one or more print sets, then pre-order them
+          together.
+        </p>
+      ) : (
+        <>
+          <ul className="shop-cart-list">
+            {lines.map(({ item, product }) => (
+              <li key={item.productId} className="shop-cart-line">
+                <img
+                  className="shop-cart-thumb"
+                  src={product.images[0]?.src}
+                  alt=""
+                />
+                <div className="shop-cart-line-main">
+                  <p className="shop-cart-line-title">{product.name}</p>
+                  <div className="shop-cart-line-actions">
+                    <QuantityStepper
+                      value={item.quantity}
+                      min={1}
+                      max={SHOP_MAX_QUANTITY}
+                      label={`Quantity for ${product.name}`}
+                      disabled={checkingOut}
+                      onChange={(quantity) => setQuantity(item.productId, quantity)}
+                    />
+                    <button
+                      type="button"
+                      className="shop-cart-remove"
+                      disabled={checkingOut}
+                      onClick={() => removeItem(item.productId)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="shop-cart-footer">
+            <p className="shop-cart-count">{setsLabel(itemCount)} total</p>
+            <CartCheckout
+              checkoutReady={checkoutReady}
+              checkingOut={checkingOut}
+              mailto={mailto}
+              onCheckout={onCheckout}
+              className="shop-card-action"
+            />
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+export default function ShopPage() {
+  const checkoutReady = shopHasLiveCheckout();
+  const { items, itemCount, clearCart } = useCart();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const checkoutStatus = searchParams.get("checkout");
+  const [notice, setNotice] = useState(checkoutStatus);
+  const [checkingOut, setCheckingOut] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (checkoutStatus !== "success" && checkoutStatus !== "cancel") return;
+    if (checkoutStatus === "success") clearCart();
+    setNotice(checkoutStatus);
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        next.delete("checkout");
+        next.delete("session_id");
+        return next;
+      },
+      { replace: true },
+    );
+  }, [checkoutStatus, clearCart, setSearchParams]);
+
+  const mailto = shopCartMailto(
+    items.flatMap((item) => {
+      const product = getShopProduct(item.productId);
+      return product ? [{ name: product.name, quantity: item.quantity }] : [];
+    }),
+  );
+
+  async function handleCheckout() {
+    setError(null);
+    setCheckingOut(true);
+    try {
+      const url = await startCheckout(
+        items.map((item) => ({
+          productId: item.productId,
+          quantity: item.quantity,
+        })),
+      );
+      window.location.assign(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Checkout failed.");
+      setCheckingOut(false);
+    }
+  }
+
+  function viewCart() {
+    document.getElementById("shop-cart")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
+  return (
+    <article className={`shop-page${itemCount > 0 ? " has-cart-bar" : ""}`}>
       <PageTitle title="Shop" />
 
       <section className="shop-intro">
         <p>
-          Proclamation prints from ScriptWorks are open for pre-order.
-          Production starts after the pre-order window, and you&apos;ll get a
-          ship estimate before anything goes to print.
+          Proclamation prints from ScriptWorks are open for pre-order. Add any
+          combination of sets to your cart and check out once. Production
+          starts after the pre-order window, and you&apos;ll get a ship
+          estimate before anything goes to print.
         </p>
       </section>
 
-      {checkoutStatus === "success" && (
+      {notice === "success" && (
         <p className="shop-status" role="status">
           Thanks — your pre-order checkout completed. You&apos;ll get a
           confirmation email from Stripe shortly.
         </p>
       )}
-      {checkoutStatus === "cancel" && (
+      {notice === "cancel" && (
         <p className="shop-status" role="status">
           Checkout was cancelled. You can try again whenever you&apos;re ready.
         </p>
@@ -438,39 +717,38 @@ export default function ShopPage() {
         <h2 className="shop-section-title">Prints</h2>
         <ul className="shop-grid">
           {SHOP_PRODUCTS.map((product) => (
-            <li key={product.id} className="shop-card">
-              <div className="shop-card-body">
-                <p className="shop-card-status">Pre-order</p>
-                <h3 className="shop-card-title">{product.name}</h3>
-                <p className="shop-card-specs">{SHOP_PRINT_SPECS}</p>
-                <div className="shop-card-description">
-                  {product.description.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-                {checkoutReady ? (
-                  <button
-                    type="button"
-                    className="shop-card-action"
-                    disabled={loadingId === product.id}
-                    onClick={() => handlePreorder(product.id)}
-                  >
-                    {loadingId === product.id ? "Redirecting…" : "Pre-order now!"}
-                  </button>
-                ) : (
-                  <a
-                    className="shop-card-action"
-                    href={shopInterestMailto(product.name)}
-                  >
-                    Pre-order now!
-                  </a>
-                )}
-              </div>
-              <ShopProductGallery product={product} />
-            </li>
+            <ShopProductCard
+              key={product.id}
+              product={product}
+              disabled={checkingOut}
+            />
           ))}
         </ul>
       </section>
+
+      <ShopCart
+        checkoutReady={checkoutReady}
+        checkingOut={checkingOut}
+        onCheckout={handleCheckout}
+      />
+
+      {itemCount > 0 && (
+        <div className="shop-cart-bar" role="region" aria-label="Cart checkout">
+          <p className="shop-cart-bar-count">{setsLabel(itemCount)} in your cart</p>
+          <div className="shop-cart-bar-actions">
+            <button type="button" className="shop-cart-view" onClick={viewCart}>
+              View cart
+            </button>
+            <CartCheckout
+              checkoutReady={checkoutReady}
+              checkingOut={checkingOut}
+              mailto={mailto}
+              onCheckout={handleCheckout}
+              className="shop-card-action"
+            />
+          </div>
+        </div>
+      )}
     </article>
   );
 }

@@ -32,6 +32,9 @@ import baybayinFaith from "../assets/images/shop/Proclamations/Baybayin/Faith - 
 
 export const SHOP_INTEREST_EMAIL = "the.baybayin.project@gmail.com";
 
+/** Most sets of one proclamation listing that can be in the cart or a checkout. */
+export const SHOP_MAX_QUANTITY = 20;
+
 /** Shared print specs for proclamation sets. */
 export const SHOP_PRINT_SPECS =
   "8.5×11 · ivory premium cardstock · black and white";
@@ -182,13 +185,25 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
 ];
 
+export function getShopProduct(productId: string): ShopProduct | undefined {
+  return SHOP_PRODUCTS.find((product) => product.id === productId);
+}
+
+export type ShopCheckoutItem = {
+  productId: string;
+  quantity: number;
+};
+
 export function shopHasLiveCheckout(): boolean {
   return Boolean(CHECKOUT_API_URL);
 }
 
-export async function startCheckout(productId: string): Promise<string> {
+export async function startCheckout(items: ShopCheckoutItem[]): Promise<string> {
   if (!CHECKOUT_API_URL) {
     throw new Error("Checkout API URL is not configured.");
+  }
+  if (items.length === 0) {
+    throw new Error("Add at least one print set before checkout.");
   }
 
   let response: Response;
@@ -196,7 +211,7 @@ export async function startCheckout(productId: string): Promise<string> {
     response = await fetch(CHECKOUT_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ productId }),
+      body: JSON.stringify({ items }),
     });
   } catch {
     const isLocalApi = /localhost|127\.0\.0\.1/.test(CHECKOUT_API_URL);
@@ -216,11 +231,23 @@ export async function startCheckout(productId: string): Promise<string> {
   return data.url;
 }
 
-export function shopInterestMailto(productName?: string): string {
-  const subject = productName
-    ? `Pre-order interest: ${productName}`
-    : "Proclamation print pre-order interest";
-  const body =
-    "Hi Chaz,%0A%0AI'm interested in pre-ordering a proclamation print.%0A%0APrint(s):%0AQuantity:%0AShipping city/country:%0A%0AThanks!";
-  return `mailto:${SHOP_INTEREST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`;
+export function shopCartMailto(
+  lines: { name: string; quantity: number }[],
+): string {
+  const subject = "Proclamation print pre-order";
+  const list = lines
+    .map((line) => `${line.quantity} × ${line.name}`)
+    .join("\n");
+  const body = [
+    "Hi Chaz,",
+    "",
+    "I'd like to pre-order these proclamation print sets:",
+    "",
+    list,
+    "",
+    "Shipping city/country:",
+    "",
+    "Thanks!",
+  ].join("\n");
+  return `mailto:${SHOP_INTEREST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

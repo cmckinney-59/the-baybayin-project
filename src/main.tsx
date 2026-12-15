@@ -7,6 +7,7 @@ import { ExperimentalFeaturesProvider } from "./contexts/ExperimentalFeaturesCon
 import { LivingBackgroundProvider } from "./contexts/LivingBackgroundContext.tsx";
 import { ThemeProvider } from "./contexts/ThemeContext.tsx";
 import { KeyboardKeySizeProvider } from "./contexts/KeyboardKeySizeContext.tsx";
+import { CartProvider } from "./contexts/CartContext.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -15,7 +16,9 @@ createRoot(document.getElementById("root")!).render(
         <AlphabetProvider>
           <ExperimentalFeaturesProvider>
             <KeyboardKeySizeProvider>
-              <App />
+              <CartProvider>
+                <App />
+              </CartProvider>
             </KeyboardKeySizeProvider>
           </ExperimentalFeaturesProvider>
         </AlphabetProvider>
