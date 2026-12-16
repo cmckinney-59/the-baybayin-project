@@ -239,7 +239,7 @@ export default function Transliterator({
     if (isDeseret) {
       const unicode = deseretFontSupportsUnicode(selectedDeseretFont)
         ? output
-        : deseretLatinToUnicode(output);
+        : deseretLatinToUnicode(output, selectedDeseretFont);
       return phoneticFromDeseretText(unicode);
     }
     if (isBaybayin) return phoneticFromBaybayinText(output);
@@ -273,7 +273,9 @@ export default function Transliterator({
           useSingleCharacterGay: useDeseretGay,
           useSingleCharacterBee: useDeseretBee,
         });
-        return mapLatin ? deseretUnicodeToLatin(unicode) : unicode;
+        return mapLatin
+          ? deseretUnicodeToLatin(unicode, selectedDeseretFont)
+          : unicode;
       };
     }
     if (isBaybayin) {

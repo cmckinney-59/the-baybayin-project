@@ -332,7 +332,7 @@ export function getFontTableRows(alphabetName: string): FontTableRow[] {
       fontClass: font.outputFontClass,
       sample: font.supportsUnicode
         ? unicodeSample
-        : deseretUnicodeToLatin(unicodeSample),
+        : deseretUnicodeToLatin(unicodeSample, font.id),
       downloadPath: font.downloadPath,
       downloadName: font.downloadName,
       supportsUnicode: font.supportsUnicode ? "Yes" : "No",

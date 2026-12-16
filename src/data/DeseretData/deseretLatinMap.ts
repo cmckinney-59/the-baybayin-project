@@ -82,19 +82,71 @@ export const DESERET_UNICODE_TO_LATIN: Record<string, string> = {
   "𐑍": "<",
 };
 
-const DESERET_LATIN_TO_UNICODE: Record<string, string> = Object.fromEntries(
-  Object.entries(DESERET_UNICODE_TO_LATIN).map(([unicode, latin]) => [
-    latin,
-    unicode,
-  ]),
+/**
+ * Bee Skep and HuneyBee draw the large form on `<`, `^`, and `/`, and the
+ * small form on `>`, `&`, and `*`. The shared Erickson map above does the
+ * opposite for Eng, Short A, and Short Aw.
+ */
+const CASE_SWAPPED_FONT_IDS = new Set(["bee-skep", "huneybee"]);
+
+const CASE_SWAPPED_PAIRS = [
+  ["𐐈", "𐐰"],
+  ["𐐉", "𐐱"],
+  ["𐐥", "𐑍"],
+] as const;
+
+function withSwappedCase(
+  source: Record<string, string>,
+): Record<string, string> {
+  const map = { ...source };
+  for (const [upper, lower] of CASE_SWAPPED_PAIRS) {
+    const upperLatin = map[upper];
+    const lowerLatin = map[lower];
+    map[upper] = lowerLatin;
+    map[lower] = upperLatin;
+  }
+  return map;
+}
+
+function invertMap(forward: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(forward).map(([unicode, latin]) => [latin, unicode]),
+  );
+}
+
+const DESERET_UNICODE_TO_LATIN_CASE_SWAPPED = withSwappedCase(
+  DESERET_UNICODE_TO_LATIN,
 );
 
+const DESERET_LATIN_TO_UNICODE = invertMap(DESERET_UNICODE_TO_LATIN);
+const DESERET_LATIN_TO_UNICODE_CASE_SWAPPED = invertMap(
+  DESERET_UNICODE_TO_LATIN_CASE_SWAPPED,
+);
+
+function mapsForFont(fontId?: string): {
+  toLatin: Record<string, string>;
+  toUnicode: Record<string, string>;
+} {
+  if (fontId && CASE_SWAPPED_FONT_IDS.has(fontId)) {
+    return {
+      toLatin: DESERET_UNICODE_TO_LATIN_CASE_SWAPPED,
+      toUnicode: DESERET_LATIN_TO_UNICODE_CASE_SWAPPED,
+    };
+  }
+  return {
+    toLatin: DESERET_UNICODE_TO_LATIN,
+    toUnicode: DESERET_LATIN_TO_UNICODE,
+  };
+}
+
 /** Remap Unicode Deseret text onto Bee Latin code points for Latin-mapped fonts. */
-export function deseretUnicodeToLatin(text: string): string {
-  return [...text].map((ch) => DESERET_UNICODE_TO_LATIN[ch] ?? ch).join("");
+export function deseretUnicodeToLatin(text: string, fontId?: string): string {
+  const { toLatin } = mapsForFont(fontId);
+  return [...text].map((ch) => toLatin[ch] ?? ch).join("");
 }
 
 /** Reverse Bee Latin code points back to Unicode Deseret. */
-export function deseretLatinToUnicode(text: string): string {
-  return [...text].map((ch) => DESERET_LATIN_TO_UNICODE[ch] ?? ch).join("");
+export function deseretLatinToUnicode(text: string, fontId?: string): string {
+  const { toUnicode } = mapsForFont(fontId);
+  return [...text].map((ch) => toUnicode[ch] ?? ch).join("");
 }
