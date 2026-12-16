@@ -2,7 +2,9 @@ import {
   BAYBAYIN_ABUGIDA_CONFIG,
 } from "../../data/BaybayinData/BAYBAYIN_DATA";
 import {
+  baybayinLatinVowelKiller,
   baybayinUsesUnicodeOutput,
+  getBaybayinFontById,
   type BaybayinFontId,
 } from "../../data/BaybayinData/BAYBAYIN_FONTS_DATA";
 import { baybayinFromPhoneticToken } from "../../data/BaybayinData/baybayinPhoneticMap";
@@ -114,31 +116,49 @@ function processPlainBaybayin(
         )
       : text;
 
+  const font = getBaybayinFontById(fontId);
+  if (font.latinPassthrough) {
+    return prepared;
+  }
+
   let transliteratedText = prepared.toLowerCase();
 
   if (baybayinUsesUnicodeOutput(fontId, useUnicode)) {
-    return replaceLettersWithUnicode(transliteratedText, BAYBAYIN_ABUGIDA_CONFIG, {
+    const config = font.raFallsBackToDa
+      ? {
+          ...BAYBAYIN_ABUGIDA_CONFIG,
+          consonants: {
+            ...BAYBAYIN_ABUGIDA_CONFIG.consonants,
+            R: BAYBAYIN_ABUGIDA_CONFIG.consonants.D,
+          },
+        }
+      : BAYBAYIN_ABUGIDA_CONFIG;
+    return replaceLettersWithUnicode(transliteratedText, config, {
       useHollowKudlits,
     });
   }
-  return replaceLettersWithLatinAlphabet(transliteratedText, useXVowelKiller);
+  return replaceLettersWithLatinAlphabet(
+    transliteratedText,
+    baybayinLatinVowelKiller(fontId, useXVowelKiller),
+  );
 }
 
 function replaceLettersWithLatinAlphabet(
   transliteratedText: string,
-  useXVowelKiller: boolean,
+  vowelKiller: string,
 ): string {
+  const clusterMark = vowelKiller === "x" || !vowelKiller ? "+" : vowelKiller;
   transliteratedText = transliteratedText.replace(/sh/g, "siy");
   transliteratedText = transliteratedText.replace(/ph/g, "f");
   transliteratedText = transliteratedText.replace(/th/g, "t");
-  transliteratedText = transliteratedText.replace(/x/g, "k+s");
+  transliteratedText = transliteratedText.replace(/x/g, `k${clusterMark}s`);
   transliteratedText = capitalizeSubsequentVowels(transliteratedText);
   transliteratedText = removeDuplicateConsonants(transliteratedText);
   transliteratedText = transliteratedText
     .replace(/\bng\b/g, "naN")
     .replace(/\bmga\b/g, "maNa");
   transliteratedText = transliteratedText.replace(/ng/g, "N");
-  transliteratedText = addPlusIfConsonant(transliteratedText, useXVowelKiller);
+  transliteratedText = addPlusIfConsonant(transliteratedText, vowelKiller);
 
   transliteratedText = removeAAfterConsonant(transliteratedText);
   transliteratedText = capitalizeVowelAfterHyphen(transliteratedText);
@@ -167,7 +187,7 @@ function removeDuplicateConsonants(text: string): string {
   });
 }
 
-function addPlusIfConsonant(text: string, useXVowelKiller: boolean): string {
+function addPlusIfConsonant(text: string, vowelKiller: string): string {
   const consonantRegex = /[bcdfghjklmnpqrstvwxyz]/i;
   const punctuationRegex = /[().,!?;:-]/;
 
@@ -192,25 +212,18 @@ function addPlusIfConsonant(text: string, useXVowelKiller: boolean): string {
         }
 
         if (
+          vowelKiller &&
           i < word.length - 1 &&
           consonantRegex.test(word[i]) &&
           (consonantRegex.test(word[i + 1]) ||
             punctuationRegex.test(word[i + 1]))
         ) {
-          if (useXVowelKiller) {
-            transformedWord += "x";
-          } else {
-            transformedWord += "+";
-          }
+          transformedWord += vowelKiller;
         }
       }
 
-      if (consonantRegex.test(word[word.length - 1])) {
-        if (useXVowelKiller) {
-          transformedWord += "x";
-        } else {
-          transformedWord += "+";
-        }
+      if (vowelKiller && consonantRegex.test(word[word.length - 1])) {
+        transformedWord += vowelKiller;
       }
 
       return transformedWord;

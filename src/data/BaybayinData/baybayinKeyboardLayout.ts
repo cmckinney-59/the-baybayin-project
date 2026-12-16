@@ -1,5 +1,8 @@
 import type { KeyboardLayout } from "../../components/Keyboard/Keyboard";
-import { getBaybayinFontById } from "./BAYBAYIN_FONTS_DATA";
+import {
+  baybayinLatinVowelKiller,
+  getBaybayinFontById,
+} from "./BAYBAYIN_FONTS_DATA";
 import {
   BAYBAYIN_KEYBOARD_GLYPH,
   BAYBAYIN_KEYBOARD_PHONETIC_TOKEN,
@@ -13,15 +16,24 @@ function letterKey(
   options: BaybayinPhoneticOptions,
 ): KeyboardLayout[number][number] {
   const token = BAYBAYIN_KEYBOARD_PHONETIC_TOKEN[id] ?? id;
+  const font = getBaybayinFontById(options.fontId);
+  const killer = baybayinLatinVowelKiller(
+    options.fontId,
+    !!options.useXVowelKiller,
+  );
   const glyph =
     baybayinFromPhoneticToken(id, options) ??
     baybayinFromPhoneticToken(token, options) ??
     BAYBAYIN_KEYBOARD_GLYPH[id] ??
     id;
+  const value =
+    id === "virama" || id === "pamudpod"
+      ? killer
+      : baybayinKeyboardInputValue(id, token, !!font.latinPassthrough);
   return {
     id,
-    label: glyph,
-    value: baybayinKeyboardInputValue(id, token),
+    label: glyph || id,
+    value,
   };
 }
 
@@ -48,6 +60,10 @@ export function getBaybayinKeyboardLayout(
     : [letterKey("kudlit_e", options), letterKey("kudlit_o", options)];
 
   const showRaKey = !!font.supportsRaKey;
+  const vowelKiller = baybayinLatinVowelKiller(
+    options.fontId,
+    !!options.useXVowelKiller,
+  );
 
   return [
     [
@@ -74,7 +90,7 @@ export function getBaybayinKeyboardLayout(
       letterKey("i", options),
       letterKey("u", options),
       ...kudlitKeys,
-      letterKey("virama", options),
+      ...(vowelKiller ? [letterKey("virama", options)] : []),
       letterKey("comma", options),
       letterKey("period", options),
     ],

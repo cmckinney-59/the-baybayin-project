@@ -7,6 +7,7 @@ import {
   BAYBAYIN_PUNCTUATION,
 } from "./BAYBAYIN_DATA";
 import {
+  baybayinLatinVowelKiller,
   baybayinUsesUnicodeOutput,
   type BaybayinFontId,
 } from "./BAYBAYIN_FONTS_DATA";
@@ -95,14 +96,18 @@ const INHERENT_A_CONSONANT_IDS = new Set([
 ]);
 
 /** Latin input inserted when a keyboard key is pressed. */
-export function baybayinKeyboardInputValue(id: string, token: string): string {
+export function baybayinKeyboardInputValue(
+  id: string,
+  token: string,
+  passthrough = false,
+): string {
   if (id === "virama" || id === "pamudpod") {
     return "+";
   }
   if (id === "comma" || id === "period") {
     return token;
   }
-  if (INHERENT_A_CONSONANT_IDS.has(id)) {
+  if (!passthrough && INHERENT_A_CONSONANT_IDS.has(id)) {
     return `${token}a`;
   }
   return token;
@@ -219,7 +224,7 @@ export function baybayinFromPhoneticToken(
   }
 
   if (key === "x" || key === "virama" || key === "pamudpod") {
-    return options.useXVowelKiller ? "x" : "+";
+    return baybayinLatinVowelKiller(options.fontId, !!options.useXVowelKiller);
   }
   if (key === "kudlit_e") return "e";
   if (key === "kudlit_i") return "i";
