@@ -12,6 +12,9 @@ import { processPlqadTextKlinzhai } from "../../utils/TextProcessors/PlqadTextPr
 import CheckBoxContainer, {
   hasTransliteratorSettings,
 } from "../CheckBoxContainer/CheckBoxContainer.tsx";
+import AurebeshFontSelector from "../AurebeshFontSelector/AurebeshFontSelector";
+import BaybayinFontSelector from "../BaybayinFontSelector/BaybayinFontSelector";
+import DeseretFontSelector from "../DeseretFontSelector/DeseretFontSelector";
 import processBaybayinText from "../../utils/TextProcessors/BaybayinTextProcessor.ts";
 import processDeseretText from "../../utils/TextProcessors/DeseretTextProcessor.ts";
 import type { DeseretMode } from "../../utils/TextProcessors/DeseretTextProcessor.ts";
@@ -644,7 +647,29 @@ export default function Transliterator({
   };
 
   return (
-    <div>
+    <div className="transliterator-root">
+      {(isAurebesh || isBaybayin || isDeseret) && (
+        <div className="transliterator-font-picker">
+          {isAurebesh && (
+            <AurebeshFontSelector
+              selectedFontId={selectedAurebeshFont}
+              onChange={setSelectedAurebeshFont}
+            />
+          )}
+          {isBaybayin && (
+            <BaybayinFontSelector
+              selectedFontId={selectedBaybayinFont}
+              onChange={setSelectedBaybayinFont}
+            />
+          )}
+          {isDeseret && (
+            <DeseretFontSelector
+              selectedFontId={selectedDeseretFont}
+              onChange={setSelectedDeseretFont}
+            />
+          )}
+        </div>
+      )}
       <TransliteratorContainer
         text={text}
         transliteratedText={transliteratedText}
@@ -714,9 +739,6 @@ export default function Transliterator({
         setUseCombinedCharacters={setUseCombinedCharacters}
         setUseTechNumbers={setUseTechNumbers}
         setUseKlinzhai={setUseKlinzhai}
-        setSelectedAurebeshFont={setSelectedAurebeshFont}
-        setSelectedBaybayinFont={setSelectedBaybayinFont}
-        setSelectedDeseretFont={setSelectedDeseretFont}
         setUseXVowelKiller={setUseXVowelKiller}
         setUseHollowKudlits={setUseHollowKudlits}
         setUseUnicode={setUseUnicode}

@@ -14,7 +14,7 @@ export default function AurebeshFontSelector({
 }: AurebeshFontSelectorProps) {
   return (
     <label className="baybayin-font-selector">
-      <span className="baybayin-font-selector-label">Font:</span>
+      <span className="baybayin-font-selector-label">Font</span>
       <select
         value={selectedFontId}
         onChange={(e) => onChange(e.target.value as AurebeshFontId)}

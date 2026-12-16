@@ -1,8 +1,5 @@
 import { useId, useState } from "react";
 import Checkbox from "../CheckBox/Checkbox";
-import AurebeshFontSelector from "../AurebeshFontSelector/AurebeshFontSelector";
-import BaybayinFontSelector from "../BaybayinFontSelector/BaybayinFontSelector";
-import DeseretFontSelector from "../DeseretFontSelector/DeseretFontSelector";
 import CloseDialogButton from "../Buttons/DialogButtons/CloseDialogButton";
 import {
   aurebeshFontSupportsStyleMatrix,
@@ -74,9 +71,6 @@ export type TransliteratorSettingsDialogProps = {
   setUseCombinedCharacters: (checked: boolean) => void;
   setUseTechNumbers: (checked: boolean) => void;
   setUseKlinzhai: (checked: boolean) => void;
-  setSelectedAurebeshFont: (fontId: AurebeshFontId) => void;
-  setSelectedBaybayinFont: (fontId: BaybayinFontId) => void;
-  setSelectedDeseretFont: (fontId: DeseretFontId) => void;
   setUseXVowelKiller: (checked: boolean) => void;
   setTextContainsBorrowedWords: (checked: boolean) => void;
   setUseHollowKudlits: (checked: boolean) => void;
@@ -139,9 +133,6 @@ export default function TransliteratorSettingsDialog({
   setUseCombinedCharacters,
   setUseTechNumbers,
   setUseKlinzhai,
-  setSelectedAurebeshFont,
-  setSelectedBaybayinFont,
-  setSelectedDeseretFont,
   setUseXVowelKiller,
   setTextContainsBorrowedWords,
   setUseHollowKudlits,
@@ -206,33 +197,6 @@ export default function TransliteratorSettingsDialog({
               <h4 className="transliterator-settings-section-title">
                 {currentAlphabet} Settings
               </h4>
-
-              {currentAlphabet === "Aurebesh" && (
-                <div className="transliterator-settings-font-row">
-                  <AurebeshFontSelector
-                    selectedFontId={selectedAurebeshFont}
-                    onChange={setSelectedAurebeshFont}
-                  />
-                </div>
-              )}
-
-              {currentAlphabet === "Baybayin" && (
-                <div className="transliterator-settings-font-row">
-                  <BaybayinFontSelector
-                    selectedFontId={selectedBaybayinFont}
-                    onChange={setSelectedBaybayinFont}
-                  />
-                </div>
-              )}
-
-              {currentAlphabet === "Deseret" && (
-                <div className="transliterator-settings-font-row">
-                  <DeseretFontSelector
-                    selectedFontId={selectedDeseretFont}
-                    onChange={setSelectedDeseretFont}
-                  />
-                </div>
-              )}
 
               <div className="transliterator-settings-options">
                 {currentAlphabet === "Aurebesh" && (

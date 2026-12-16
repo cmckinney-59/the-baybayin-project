@@ -36,9 +36,6 @@ interface CheckboxContainerProps {
   setUseCombinedCharacters: (checked: boolean) => void;
   setUseTechNumbers: (checked: boolean) => void;
   setUseKlinzhai: (checked: boolean) => void;
-  setSelectedAurebeshFont: (fontId: AurebeshFontId) => void;
-  setSelectedBaybayinFont: (fontId: BaybayinFontId) => void;
-  setSelectedDeseretFont: (fontId: DeseretFontId) => void;
   setUseXVowelKiller: (checked: boolean) => void;
   setTextContainsBorrowedWords: (checked: boolean) => void;
   setUseHollowKudlits: (checked: boolean) => void;
@@ -105,9 +102,6 @@ export default function CheckboxContainer({
   setUseCombinedCharacters,
   setUseTechNumbers,
   setUseKlinzhai,
-  setSelectedAurebeshFont,
-  setSelectedBaybayinFont,
-  setSelectedDeseretFont,
   setUseXVowelKiller,
   setTextContainsBorrowedWords,
   setUseHollowKudlits,
@@ -172,9 +166,6 @@ export default function CheckboxContainer({
       setUseCombinedCharacters={setUseCombinedCharacters}
       setUseTechNumbers={setUseTechNumbers}
       setUseKlinzhai={setUseKlinzhai}
-      setSelectedAurebeshFont={setSelectedAurebeshFont}
-      setSelectedBaybayinFont={setSelectedBaybayinFont}
-      setSelectedDeseretFont={setSelectedDeseretFont}
       setUseXVowelKiller={setUseXVowelKiller}
       setUseHollowKudlits={setUseHollowKudlits}
       setUseUnicode={setUseUnicode}

@@ -36,6 +36,11 @@ export default function TransliteratorPage() {
     navigate(`/transliterator/${alphabetNameToRouteSegment(selectedAlphabet)}`);
   };
 
+  const hasFontPicker =
+    currentAlphabet === "Aurebesh" ||
+    currentAlphabet === "Baybayin" ||
+    currentAlphabet === "Deseret";
+
   return (
     <WordsDictionaryProvider>
       <div className="transliteratorPage">
@@ -43,33 +48,37 @@ export default function TransliteratorPage() {
         <p className="transliterator-intro">
           Choose a writing system, type below, and read the live transliteration.
         </p>
-        <AlphabetPicker
-          selectedAlphabet={currentAlphabet}
-          handleClick={handleClick}
-        />
-        {currentAlphabet ? (
-          <>
+        <div
+          className={`transliterator-controls${
+            hasFontPicker ? " has-font" : ""
+          }`}
+        >
+          <AlphabetPicker
+            selectedAlphabet={currentAlphabet}
+            handleClick={handleClick}
+          />
+          {currentAlphabet ? (
             <Transliterator currentAlphabet={currentAlphabet} />
-            <Outlet />
-          </>
-        ) : (
-          <div className="transliterator-empty" role="status">
-            <p>
-              Select a writing system above to start transliterating. Baybayin
-              is a good place to begin.
-            </p>
-            <button
-              type="button"
-              className="transliterator-empty-cta"
-              onClick={() => {
-                setCurrentAlphabet("Baybayin");
-                navigate("/transliterator/baybayin");
-              }}
-            >
-              Start with Baybayin
-            </button>
-          </div>
-        )}
+          ) : (
+            <div className="transliterator-empty" role="status">
+              <p>
+                Select a writing system above to start transliterating. Baybayin
+                is a good place to begin.
+              </p>
+              <button
+                type="button"
+                className="transliterator-empty-cta"
+                onClick={() => {
+                  setCurrentAlphabet("Baybayin");
+                  navigate("/transliterator/baybayin");
+                }}
+              >
+                Start with Baybayin
+              </button>
+            </div>
+          )}
+        </div>
+        {currentAlphabet ? <Outlet /> : null}
       </div>
     </WordsDictionaryProvider>
   );

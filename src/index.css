@@ -2202,42 +2202,6 @@ button:hover:not(:disabled) {
   color: var(--text-primary);
 }
 
-.transliterator-settings-dialog .transliterator-settings-font-row {
-  display: flex;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  margin-bottom: 0.85rem;
-  padding: 10px 12px;
-  border: 1px solid var(--button-border);
-  border-radius: 10px;
-  background: var(--bg-secondary, var(--button-bg));
-  overflow: hidden;
-}
-
-.transliterator-settings-dialog .baybayin-font-selector {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.transliterator-settings-dialog .baybayin-font-selector-label {
-  font-weight: 600;
-}
-
-.transliterator-settings-dialog .baybayin-font-selector select {
-  flex: none;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
-
 .transliterator-settings-dialog .transliterator-settings-options {
   display: flex;
   flex-direction: column;
