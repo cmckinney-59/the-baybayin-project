@@ -654,6 +654,8 @@ export default function Transliterator({
             <AurebeshFontSelector
               selectedFontId={selectedAurebeshFont}
               onChange={setSelectedAurebeshFont}
+              useCombinedCharacters={useCombinedCharacters}
+              useTechNumbers={useTechNumbers}
             />
           )}
           {isBaybayin && (
@@ -715,7 +717,6 @@ export default function Transliterator({
         useKlinzhai={useKlinzhai}
         selectedAurebeshFont={selectedAurebeshFont}
         selectedBaybayinFont={selectedBaybayinFont}
-        selectedDeseretFont={selectedDeseretFont}
         useXVowelKiller={useXVowelKiller}
         useHollowKudlits={useHollowKudlits}
         useUnicode={useUnicode}

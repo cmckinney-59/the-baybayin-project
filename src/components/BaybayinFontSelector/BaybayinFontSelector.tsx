@@ -2,6 +2,7 @@ import {
   BAYBAYIN_FONTS,
   type BaybayinFontId,
 } from "../../data/BaybayinData/BAYBAYIN_FONTS_DATA";
+import FontPicker from "../FontPicker/FontPicker";
 
 type BaybayinFontSelectorProps = {
   selectedFontId: BaybayinFontId;
@@ -13,19 +14,18 @@ export default function BaybayinFontSelector({
   onChange,
 }: BaybayinFontSelectorProps) {
   return (
-    <label className="baybayin-font-selector">
+    <div className="baybayin-font-selector">
       <span className="baybayin-font-selector-label">Font</span>
-      <select
+      <FontPicker
         value={selectedFontId}
-        onChange={(e) => onChange(e.target.value as BaybayinFontId)}
-        aria-label="Font"
-      >
-        {BAYBAYIN_FONTS.map((font) => (
-          <option key={font.id} value={font.id}>
-            {font.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        onChange={(id) => onChange(id as BaybayinFontId)}
+        options={BAYBAYIN_FONTS.map((font) => ({
+          id: font.id,
+          label: font.label,
+          sample: font.sample,
+          fontClass: font.outputFontClass,
+        }))}
+      />
+    </div>
   );
 }

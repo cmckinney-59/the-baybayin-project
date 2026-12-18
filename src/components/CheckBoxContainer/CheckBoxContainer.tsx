@@ -1,7 +1,6 @@
 import TransliteratorSettingsDialog from "../Dialog/TransliteratorSettingsDialog";
 import type { AurebeshFontId } from "../../data/AurebeshData/AUREBESH_FONTS_DATA";
 import type { BaybayinFontId } from "../../data/BaybayinData/BAYBAYIN_FONTS_DATA";
-import type { DeseretFontId } from "../../data/DeseretData/DESERET_FONTS_DATA";
 import type { PhoneticPriority } from "../../utils/TextProcessors/phoneticizeWord";
 import type { DeseretMode } from "../../utils/TextProcessors/DeseretTextProcessor";
 import type { TransliteratorFontSize } from "../../data/transliteratorFontSize";
@@ -13,7 +12,6 @@ interface CheckboxContainerProps {
   useKlinzhai: boolean;
   selectedAurebeshFont: AurebeshFontId;
   selectedBaybayinFont: BaybayinFontId;
-  selectedDeseretFont: DeseretFontId;
   useXVowelKiller: boolean;
   useUnicode: boolean;
   doktrinaLatinInput: boolean;
@@ -78,7 +76,6 @@ export default function CheckboxContainer({
   useKlinzhai,
   selectedAurebeshFont,
   selectedBaybayinFont,
-  selectedDeseretFont,
   useXVowelKiller,
   textContainsBorrowedWords,
   useHollowKudlits,
@@ -140,7 +137,6 @@ export default function CheckboxContainer({
       useKlinzhai={useKlinzhai}
       selectedAurebeshFont={selectedAurebeshFont}
       selectedBaybayinFont={selectedBaybayinFont}
-      selectedDeseretFont={selectedDeseretFont}
       useXVowelKiller={useXVowelKiller}
       useHollowKudlits={useHollowKudlits}
       useUnicode={useUnicode}

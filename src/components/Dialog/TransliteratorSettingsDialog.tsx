@@ -10,7 +10,6 @@ import {
   getBaybayinFontById,
   type BaybayinFontId,
 } from "../../data/BaybayinData/BAYBAYIN_FONTS_DATA";
-import type { DeseretFontId } from "../../data/DeseretData/DESERET_FONTS_DATA";
 import {
   TRANSLITERATOR_FONT_SIZE_OPTIONS,
   type TransliteratorFontSize,
@@ -45,7 +44,6 @@ export type TransliteratorSettingsDialogProps = {
   useKlinzhai: boolean;
   selectedAurebeshFont: AurebeshFontId;
   selectedBaybayinFont: BaybayinFontId;
-  selectedDeseretFont: DeseretFontId;
   useXVowelKiller: boolean;
   useUnicode: boolean;
   doktrinaLatinInput: boolean;
@@ -107,7 +105,6 @@ export default function TransliteratorSettingsDialog({
   useKlinzhai,
   selectedAurebeshFont,
   selectedBaybayinFont,
-  selectedDeseretFont,
   useXVowelKiller,
   textContainsBorrowedWords,
   useHollowKudlits,

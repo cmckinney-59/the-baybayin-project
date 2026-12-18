@@ -40,6 +40,7 @@ import WhatIsTengwar from "../../components/HowToRead/TengwarHTR/WhatIsTengwar/W
 import UnownGuide from "../../components/HowToRead/UnownHTR/UnownGuide";
 import HowToUse from "../../components/HowToRead/HowToUse";
 import FontsSection from "../../components/HowToRead/FontsSection";
+import CreatorsSection from "../../components/HowToRead/CreatorsSection";
 import {
   ALPHABETS_DATA,
   alphabetNameToRouteSegment,
@@ -143,6 +144,7 @@ export default function TransliteratorAlphabetOutlet() {
       <HowToUse />
       {Extra ? <Extra /> : null}
       <FontsSection />
+      <CreatorsSection />
     </>
   );
 }

@@ -2,6 +2,11 @@ import {
   DESERET_FONTS,
   type DeseretFontId,
 } from "../../data/DeseretData/DESERET_FONTS_DATA";
+import { deseretUnicodeToLatin } from "../../data/DeseretData/deseretLatinMap";
+import FontPicker from "../FontPicker/FontPicker";
+
+/** A few long vowels, enough to show the face without filling the menu. */
+const DESERET_PREVIEW = "𐐀𐐁𐐂𐐄𐐅";
 
 type DeseretFontSelectorProps = {
   selectedFontId: DeseretFontId;
@@ -13,19 +18,20 @@ export default function DeseretFontSelector({
   onChange,
 }: DeseretFontSelectorProps) {
   return (
-    <label className="baybayin-font-selector">
+    <div className="baybayin-font-selector">
       <span className="baybayin-font-selector-label">Font</span>
-      <select
+      <FontPicker
         value={selectedFontId}
-        onChange={(e) => onChange(e.target.value as DeseretFontId)}
-        aria-label="Font"
-      >
-        {DESERET_FONTS.map((font) => (
-          <option key={font.id} value={font.id}>
-            {font.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        onChange={(id) => onChange(id as DeseretFontId)}
+        options={DESERET_FONTS.map((font) => ({
+          id: font.id,
+          label: font.label,
+          fontClass: font.outputFontClass,
+          sample: font.supportsUnicode
+            ? DESERET_PREVIEW
+            : deseretUnicodeToLatin(DESERET_PREVIEW, font.id),
+        }))}
+      />
+    </div>
   );
 }

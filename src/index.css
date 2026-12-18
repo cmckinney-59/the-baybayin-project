@@ -3217,6 +3217,29 @@ a.fonts-table-icon-button {
   display: block;
 }
 
+.creators-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.creators-list li {
+  padding: 0.35rem 0;
+}
+
+.creators-list li:first-child {
+  padding-top: 0;
+}
+
+.creators-list li:last-child {
+  padding-bottom: 0;
+}
+
+.creators-name {
+  font-weight: 600;
+}
+
 .fonts-info-dialog {
   max-width: 22rem;
 }

@@ -56,7 +56,8 @@
   text-align: center;
 }
 
-.transliterator-font-picker .baybayin-font-selector select {
+.transliterator-font-picker .baybayin-font-selector select,
+.transliterator-font-picker .font-picker-button {
   width: 100%;
   margin: 0;
   box-sizing: border-box;
@@ -113,7 +114,8 @@ button.transliterator-empty-cta:hover {
   }
 
   .transliteratorPage .alphabet-picker-select,
-  .transliteratorPage .transliterator-font-picker .baybayin-font-selector select {
+  .transliteratorPage .transliterator-font-picker .baybayin-font-selector select,
+  .transliteratorPage .transliterator-font-picker .font-picker-button {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
